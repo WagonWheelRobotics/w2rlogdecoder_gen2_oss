@@ -61,6 +61,7 @@ public:
                             const std::shared_ptr<packetStream>& stream,
                             const mapTrackOptions& opts);
     void fitToTracks();
+    void cancelAllRequests();
 
 private:
     void onPaint(wxPaintEvent& event);
@@ -93,6 +94,7 @@ private:
     int zoom_;
 
     bool dragging_;
+    bool closing_;
     wxPoint dragStart_;
     double dragCenterPx_;
     double dragCenterPy_;
@@ -105,6 +107,7 @@ private:
     std::unordered_map<std::string, std::list<std::pair<std::string, wxBitmap>>::iterator> tileMap_;
     std::unordered_set<std::string> pendingTiles_;
     std::unordered_map<int, std::string> requestIdToKey_;
+    std::unordered_map<int, wxWebRequest> activeRequests_;
     int nextRequestId_;
 };
 

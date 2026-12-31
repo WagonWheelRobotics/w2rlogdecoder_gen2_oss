@@ -642,13 +642,31 @@ void mdiWorkspacePanel::activateChild(mdiChildWindow* child)
 void mdiWorkspacePanel::closeChild(mdiChildWindow* child)
 {
     if (!child) return;
+    auto it = std::find(children_.begin(), children_.end(), child);
+    if (it == children_.end())
+    {
+        // Already closing
+        return;
+    }
+
     wxWindow* content = child->content();
     if (onChildClosing_)
     {
         onChildClosing_(content);
     }
     removeChildWindow(child);
-    child->Destroy();
+    child->Hide();
+    Refresh(false);
+    Update();
+
+    // Defer destruction until after the current mouse event handler unwinds
+    CallAfter([child]()
+    {
+        if (child)
+        {
+            child->Destroy();
+        }
+    });
 }
 
 void mdiWorkspacePanel::removeChildWindow(mdiChildWindow* child)

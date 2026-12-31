@@ -582,6 +582,7 @@ void mainFrame::unregisterContentWindow(wxWindow* page)
     openPlots_.erase(std::remove(openPlots_.begin(), openPlots_.end(), page), openPlots_.end());
     if (page == mapPanel_)
     {
+        mapPanel_->cancelAllRequests();
         mapPanel_ = nullptr;
     }
     if (page == activeLoadStatusPanel_)
@@ -596,7 +597,12 @@ void mainFrame::detachMdiChild(mdiChildWindow* child)
     wxString title = child->title();
     wxWindow* content = child->releaseContent(this);
     workspace_->removeChildWindow(child);
-    child->Destroy();
+    child->Hide();
+    workspace_->Refresh(false);
+    CallAfter([child]()
+    {
+        if (child) child->Destroy();
+    });
 
     if (content)
     {

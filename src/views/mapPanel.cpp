@@ -151,6 +151,7 @@ mapPanel::mapPanel(wxWindow* parent, const timeMask* mask)
       centerLon_(139.7671),
       zoom_(12),
       dragging_(false),
+      closing_(false),
       dragCenterPx_(0.0),
       dragCenterPy_(0.0),
       nextRequestId_(1)
@@ -191,7 +192,28 @@ mapPanel::mapPanel(wxWindow* parent, const timeMask* mask)
     Bind(wxEVT_WEBREQUEST_STATE, &mapPanel::onWebRequestState, this);
 }
 
-mapPanel::~mapPanel() = default;
+mapPanel::~mapPanel()
+{
+    cancelAllRequests();
+}
+
+void mapPanel::cancelAllRequests()
+{
+    closing_ = true;
+    Unbind(wxEVT_WEBREQUEST_STATE, &mapPanel::onWebRequestState, this);
+    for (auto& kv : activeRequests_)
+    {
+        if (kv.second.IsOk() &&
+            (kv.second.GetState() == wxWebRequest::State_Active ||
+             kv.second.GetState() == wxWebRequest::State_Idle))
+        {
+            kv.second.Cancel();
+        }
+    }
+    activeRequests_.clear();
+    requestIdToKey_.clear();
+    pendingTiles_.clear();
+}
 
 void mapPanel::latLonToWorldPixel(double latDeg, double lonDeg, int zoom, double& outPx, double& outPy)
 {
@@ -495,12 +517,14 @@ const wxBitmap* mapPanel::requestOrGetTile(int z, int x, int y)
         replaceAll(url, "{y}", std::to_string(y));
         replaceAll(url, "{q}", tileToQuadKey(z, x, y));
 
+        if (closing_) return nullptr;
         int reqId = nextRequestId_++;
         wxWebRequest req = wxWebSession::GetDefault().CreateRequest(this, url, reqId);
         if (req.IsOk())
         {
             req.SetHeader("User-Agent", "w2rLogDecoderGen2/1.0");
             requestIdToKey_[reqId] = key;
+            activeRequests_[reqId] = req;
             req.Start();
         }
         else
@@ -513,6 +537,10 @@ const wxBitmap* mapPanel::requestOrGetTile(int z, int x, int y)
 
 void mapPanel::onWebRequestState(wxWebRequestEvent& event)
 {
+    if (closing_)
+    {
+        return;
+    }
     int reqId = event.GetId();
     auto it = requestIdToKey_.find(reqId);
     if (it == requestIdToKey_.end())
@@ -524,6 +552,7 @@ void mapPanel::onWebRequestState(wxWebRequestEvent& event)
     {
         std::string key = it->second;
         requestIdToKey_.erase(it);
+        activeRequests_.erase(reqId);
         pendingTiles_.erase(key);
 
         int status = event.GetResponse().GetStatus();
@@ -578,6 +607,7 @@ void mapPanel::onWebRequestState(wxWebRequestEvent& event)
     {
         pendingTiles_.erase(it->second);
         requestIdToKey_.erase(it);
+        activeRequests_.erase(reqId);
     }
 }
 
