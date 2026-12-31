@@ -1,0 +1,8554 @@
+// Auto-converted by xlsx_to_json.py
+{
+  "schemaVersion": 1,
+  "protocol": "W2R",
+  "rawOffset": 6,
+  "endian": "little",
+  "packets": [
+    {
+      "name": "W2R-LOG-SYNC1",
+      "classId": "0x50",
+      "packetId": "0x04",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "iTOW",
+          "offset": 4,
+          "type": "u32",
+          "scale": 0.001,
+          "unit": "ms",
+          "dispUnit": "sec",
+          "item": "GPSTOW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "week",
+          "offset": 8,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-SYNC2",
+      "classId": "0x50",
+      "packetId": "0x05",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "iTOW",
+          "offset": 4,
+          "type": "u32",
+          "scale": 0.001,
+          "unit": "ms",
+          "dispUnit": "sec",
+          "item": "GPSTOW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "week",
+          "offset": 8,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-MPU9150",
+      "classId": "0x50",
+      "packetId": "0x60",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 4,
+          "type": "i16",
+          "a": 0.0029411764705882353,
+          "b": 35.0,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 6,
+          "type": "i16",
+          "a": 0.06097560975609757,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wy",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.06097560975609757,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wz",
+          "offset": 10,
+          "type": "i16",
+          "a": 0.06097560975609757,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "ax",
+          "offset": 12,
+          "type": "i16",
+          "a": 0.00048828125,
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 14,
+          "type": "i16",
+          "a": 0.00048828125,
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 16,
+          "type": "i16",
+          "a": 0.00048828125,
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-AK8975",
+      "classId": "0x50",
+      "packetId": "0x70",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "flag",
+          "offset": 4,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "mx",
+          "offset": 6,
+          "type": "i16",
+          "item": "MAGX",
+          "format": "%d"
+        },
+        {
+          "name": "my",
+          "offset": 8,
+          "type": "i16",
+          "item": "MAGY",
+          "format": "%d"
+        },
+        {
+          "name": "mz",
+          "offset": 10,
+          "type": "i16",
+          "item": "MAGZ",
+          "format": "%d"
+        },
+        {
+          "name": "total",
+          "type": "f64",
+          "format": "%.3lf",
+          "expr": "std::sqrt(mx*mx+my*my+mz*mz)"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-SBUS",
+      "classId": "0x50",
+      "packetId": "0x30",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "data",
+          "offset": 4,
+          "type": "u8",
+          "count": 25,
+          "hidden": true
+        },
+        {
+          "name": "ch",
+          "type": "u16",
+          "count": 18,
+          "format": "%d"
+        },
+        {
+          "name": "lost",
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "fs",
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "flag",
+          "type": "u8",
+          "format": "%02X"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-TELM",
+      "classId": "0x50",
+      "packetId": "0x31",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "frameId",
+          "offset": 4,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "data",
+          "offset": 5,
+          "type": "u8",
+          "count": 3,
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-F9P",
+      "classId": "0x50",
+      "packetId": "0x11",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "codeVer",
+          "offset": 4,
+          "type": "u16",
+          "format": "%04x"
+        },
+        {
+          "name": "boardRev",
+          "offset": 6,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "mode",
+          "offset": 7,
+          "type": "u8",
+          "format": "%02d"
+        },
+        {
+          "name": "cpu",
+          "offset": 8,
+          "type": "u32",
+          "count": 3,
+          "format": "%08x"
+        },
+        {
+          "name": "uniq1",
+          "offset": 20,
+          "type": "u32",
+          "format": "%08x"
+        },
+        {
+          "name": "uniq1_4",
+          "offset": 24,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "type1",
+          "offset": 25,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "ver1",
+          "offset": 26,
+          "type": "u16",
+          "a": 0.01,
+          "format": "%.2lf"
+        },
+        {
+          "name": "uniq2",
+          "offset": 28,
+          "type": "u32",
+          "format": "%08x"
+        },
+        {
+          "name": "uniq2_4",
+          "offset": 32,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "type2",
+          "offset": 33,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "ver2",
+          "offset": 34,
+          "type": "u16",
+          "a": 0.01,
+          "format": "%.2lf"
+        },
+        {
+          "name": "imuModel",
+          "offset": 36,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "rangeG",
+          "offset": 38,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "rangeA",
+          "offset": 39,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "bw",
+          "offset": 40,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "GNSSreq",
+          "offset": 41,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "GNSSget",
+          "offset": 42,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "blVer",
+          "offset": 43,
+          "type": "u16",
+          "format": "%04x"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-INFO",
+      "classId": "0x50",
+      "packetId": "0x10",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "rx_gnss1",
+          "offset": 4,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "rx_gnss2",
+          "offset": 5,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "rb_gnss1",
+          "offset": 6,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "rb_gnss2",
+          "offset": 7,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cpu_temp",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "degC",
+          "format": "%.1lf"
+        },
+        {
+          "name": "logOvf",
+          "offset": 10,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cpu_usage",
+          "offset": 11,
+          "type": "u8",
+          "unit": "%",
+          "format": "%d"
+        },
+        {
+          "name": "count",
+          "offset": 12,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "dt_max",
+          "offset": 13,
+          "type": "u16",
+          "a": 0.1,
+          "unit": "msec",
+          "format": "%.2lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-F9PSER",
+      "classId": "0x50",
+      "packetId": "0x12",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "codeVer",
+          "offset": 4,
+          "type": "u16",
+          "format": "%04x"
+        },
+        {
+          "name": "boardRev",
+          "offset": 6,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "mode",
+          "offset": 7,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "baud",
+          "offset": 8,
+          "type": "u32",
+          "count": 3,
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-MISSFIX",
+      "classId": "0x50",
+      "packetId": "0x14",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "intc",
+          "offset": 4,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "flt",
+          "offset": 5,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "oth",
+          "offset": 6,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "err",
+          "offset": 7,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "rst",
+          "offset": 8,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "errThre",
+          "offset": 9,
+          "type": "u8",
+          "unit": "cm",
+          "format": "%d"
+        },
+        {
+          "name": "mstSlv",
+          "offset": 10,
+          "type": "u8",
+          "unit": "cm",
+          "format": "%d"
+        },
+        {
+          "name": "mstSlvTo",
+          "offset": 11,
+          "type": "u8",
+          "unit": "sec",
+          "format": "%d"
+        },
+        {
+          "name": "fltTo",
+          "offset": 12,
+          "type": "u8",
+          "unit": "sec",
+          "format": "%d"
+        },
+        {
+          "name": "blen",
+          "offset": 13,
+          "type": "u8",
+          "unit": "cm",
+          "format": "%d"
+        },
+        {
+          "name": "acclen",
+          "offset": 14,
+          "type": "u8",
+          "unit": "cm",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-ICM42688",
+      "classId": "0x50",
+      "packetId": "0xe3",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 1e-05,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 4,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.2lf"
+        },
+        {
+          "name": "gyro_x",
+          "offset": 6,
+          "type": "i16",
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%d"
+        },
+        {
+          "name": "gyro_y",
+          "offset": 8,
+          "type": "i16",
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%d"
+        },
+        {
+          "name": "gyro_z",
+          "offset": 10,
+          "type": "i16",
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%d"
+        },
+        {
+          "name": "acel_x",
+          "offset": 12,
+          "type": "i16",
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%d"
+        },
+        {
+          "name": "acel_y",
+          "offset": 14,
+          "type": "i16",
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%d"
+        },
+        {
+          "name": "acel_z",
+          "offset": 16,
+          "type": "i16",
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-LSM6DSV{i}",
+      "classId": "0x50",
+      "packetId": "0x84",
+      "repeat": {
+        "var": "i",
+        "count": 2,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.2lf"
+        },
+        {
+          "name": "gyro_x",
+          "offset": 10,
+          "type": "i16",
+          "a": 0.07,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.9lf"
+        },
+        {
+          "name": "gyro_y",
+          "offset": 12,
+          "type": "i16",
+          "a": 0.07,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.9lf"
+        },
+        {
+          "name": "gyro_z",
+          "offset": 14,
+          "type": "i16",
+          "a": 0.07,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.9lf"
+        },
+        {
+          "name": "acel_x",
+          "offset": 16,
+          "type": "i16",
+          "a": 0.000488,
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%.9lf"
+        },
+        {
+          "name": "acel_y",
+          "offset": 18,
+          "type": "i16",
+          "a": 0.000488,
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%.9lf"
+        },
+        {
+          "name": "acel_z",
+          "offset": 20,
+          "type": "i16",
+          "a": 0.000488,
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%.9lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-HMC5983G2",
+      "classId": "0x50",
+      "packetId": "0x82",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "u8",
+          "a": 0.8,
+          "b": -75.0,
+          "dispUnit": "degC",
+          "format": "%.2lf"
+        },
+        {
+          "name": "mx16",
+          "offset": 9,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "my16",
+          "offset": 11,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "mz16",
+          "offset": 13,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lower",
+          "offset": 15,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "mx",
+          "type": "i32",
+          "format": "%d",
+          "expr": "(int32_t)((uint32_t)mx16<<2 | ((lower>>4) & 3)) -131072"
+        },
+        {
+          "name": "my",
+          "type": "i32",
+          "format": "%d",
+          "expr": "(int32_t)((uint32_t)my16<<2 | ((lower>>2) & 3))-131072"
+        },
+        {
+          "name": "mz",
+          "type": "i32",
+          "format": "%d",
+          "expr": "(int32_t)((uint32_t)mz16<<2 | (lower & 3))-131072"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-IST8310G2",
+      "classId": "0x50",
+      "packetId": "0x87",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "mx16",
+          "offset": 10,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "my16",
+          "offset": 12,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "mz16",
+          "offset": 14,
+          "type": "i16",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-SYNC1G2",
+      "classId": "0x50",
+      "packetId": "0x06",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "iTOW",
+          "offset": 8,
+          "type": "u32",
+          "scale": 0.001,
+          "unit": "ms",
+          "dispUnit": "sec",
+          "item": "GPSTOW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "week",
+          "offset": 12,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        },
+        {
+          "name": "leapsec",
+          "offset": 14,
+          "type": "i8",
+          "unit": "sec",
+          "format": "%d"
+        },
+        {
+          "name": "resv",
+          "offset": 15,
+          "type": "u8",
+          "hidden": true
+        },
+        {
+          "name": "offset",
+          "offset": 16,
+          "type": "i64",
+          "a": 1e-09,
+          "unit": "sec",
+          "format": "%.9lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-SYNC2G2",
+      "classId": "0x50",
+      "packetId": "0x07",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "iTOW",
+          "offset": 8,
+          "type": "u32",
+          "scale": 0.001,
+          "unit": "ms",
+          "dispUnit": "sec",
+          "item": "GPSTOW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "week",
+          "offset": 12,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        },
+        {
+          "name": "leapsec",
+          "offset": 14,
+          "type": "i8",
+          "unit": "sec",
+          "format": "%d"
+        },
+        {
+          "name": "resv",
+          "offset": 15,
+          "type": "u8",
+          "hidden": true
+        },
+        {
+          "name": "offset",
+          "offset": 16,
+          "type": "i64",
+          "a": 1e-09,
+          "unit": "sec",
+          "format": "%.9lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-MS5525",
+      "classId": "0x50",
+      "packetId": "0x80",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 4,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "degC",
+          "format": "%.2lf"
+        },
+        {
+          "name": "pres",
+          "offset": 6,
+          "type": "f32",
+          "unit": "psi",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-MS5525G2",
+      "classId": "0x50",
+      "packetId": "0x81",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "degC",
+          "format": "%.2lf"
+        },
+        {
+          "name": "pres",
+          "offset": 10,
+          "type": "f32",
+          "unit": "psi",
+          "format": "%.6lf"
+        },
+        {
+          "name": "d1",
+          "offset": 14,
+          "type": "u32",
+          "format": "%d"
+        },
+        {
+          "name": "d2",
+          "offset": 18,
+          "type": "u32",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-CORIMU{i}",
+      "classId": "0x50",
+      "packetId": "0x96",
+      "repeat": {
+        "var": "i",
+        "count": 2,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.2lf"
+        },
+        {
+          "name": "flags",
+          "offset": 10,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "gyro_x",
+          "offset": 12,
+          "type": "f32",
+          "a": 57.29577951308238,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.9lf"
+        },
+        {
+          "name": "gyro_y",
+          "offset": 16,
+          "type": "f32",
+          "a": 57.29577951308238,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.9lf"
+        },
+        {
+          "name": "gyro_z",
+          "offset": 20,
+          "type": "f32",
+          "a": 57.29577951308238,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.9lf"
+        },
+        {
+          "name": "acel_x",
+          "offset": 24,
+          "type": "f32",
+          "a": 0.10197266112955117,
+          "unit": "m/s/s",
+          "dispUnit": "g",
+          "item": "ACCX_G",
+          "format": "%.9lf"
+        },
+        {
+          "name": "acel_y",
+          "offset": 28,
+          "type": "f32",
+          "a": 0.10197266112955117,
+          "unit": "m/s/s",
+          "dispUnit": "g",
+          "item": "ACCY_G",
+          "format": "%.9lf"
+        },
+        {
+          "name": "acel_z",
+          "offset": 32,
+          "type": "f32",
+          "a": 0.10197266112955117,
+          "unit": "m/s/s",
+          "dispUnit": "g",
+          "item": "ACCZ_G",
+          "format": "%.9lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-CORMAG",
+      "classId": "0x50",
+      "packetId": "0x95",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i8",
+          "unit": "degC",
+          "format": "%d"
+        },
+        {
+          "name": "flags",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "x",
+          "offset": 10,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "y",
+          "offset": 14,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "z",
+          "offset": 18,
+          "type": "f32",
+          "format": "%.3lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-AHRS",
+      "classId": "0x50",
+      "packetId": "0xa5",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "roll",
+          "offset": 8,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg",
+          "item": "ROLL",
+          "format": "%.3lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 12,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg",
+          "item": "PITCH",
+          "format": "%.3lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "bgx",
+          "offset": 20,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "bgy",
+          "offset": 24,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "bgz",
+          "offset": 28,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "heading",
+          "offset": 32,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg",
+          "item": "YAW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "flags",
+          "offset": 36,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "hdgAge",
+          "offset": 38,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-AHRS_STD",
+      "classId": "0x50",
+      "packetId": "0xa7",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "roll_std",
+          "offset": 8,
+          "type": "f32",
+          "scale": 1000.0,
+          "dispUnit": "mrad",
+          "format": "%.3lf"
+        },
+        {
+          "name": "pitch_std",
+          "offset": 12,
+          "type": "f32",
+          "scale": 1000.0,
+          "dispUnit": "mrad",
+          "format": "%.3lf"
+        },
+        {
+          "name": "yaw_std",
+          "offset": 16,
+          "type": "f32",
+          "scale": 1000.0,
+          "dispUnit": "mrad",
+          "format": "%.3lf"
+        },
+        {
+          "name": "bgx_std",
+          "offset": 20,
+          "type": "f32",
+          "scale": 1000.0,
+          "dispUnit": "mrad/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "bgy_std",
+          "offset": 24,
+          "type": "f32",
+          "scale": 1000.0,
+          "dispUnit": "mrad/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "bgz_std",
+          "offset": 28,
+          "type": "f32",
+          "scale": 1000.0,
+          "dispUnit": "mrad/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "acelAge",
+          "offset": 32,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "hdgAge",
+          "offset": 33,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-AHRS_HDGUPD",
+      "classId": "0x50",
+      "packetId": "0xab",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "hdg",
+          "offset": 8,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "inov",
+          "offset": 12,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "rel",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "rel_",
+          "offset": 20,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "gate",
+          "offset": 24,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "latency",
+          "offset": 28,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "msec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "ratio",
+          "offset": 30,
+          "type": "i16",
+          "a": 0.0001,
+          "format": "%.3lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-AHRS_MAGNAV",
+      "classId": "0x50",
+      "packetId": "0xad",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "mx_n",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "my_n",
+          "offset": 10,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "mz_n",
+          "offset": 12,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "res",
+          "offset": 14,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "hdg",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "x0",
+          "offset": 20,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "y0",
+          "offset": 22,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "z0",
+          "offset": 24,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "r_total",
+          "offset": 26,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "mx_b",
+          "offset": 28,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "my_b",
+          "offset": 30,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "mz_b",
+          "offset": 32,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "roll",
+          "offset": 34,
+          "type": "i16",
+          "a": 0.01,
+          "format": "%.2lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 36,
+          "type": "i16",
+          "a": 0.01,
+          "format": "%.2lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 38,
+          "type": "i16",
+          "a": 0.01,
+          "format": "%.2lf"
+        },
+        {
+          "name": "sx",
+          "offset": 40,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "sy",
+          "offset": 42,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "sz",
+          "offset": 44,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "sxy",
+          "offset": 46,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "sxz",
+          "offset": 48,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        },
+        {
+          "name": "syz",
+          "offset": 50,
+          "type": "i16",
+          "a": 0.001,
+          "format": "%.3lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-WMM_POS",
+      "classId": "0x50",
+      "packetId": "0x99",
+      "fields": [
+        {
+          "name": "tow",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "lat",
+          "offset": 4,
+          "type": "i32",
+          "a": 1e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "lon",
+          "offset": 8,
+          "type": "i32",
+          "a": 1e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "hae",
+          "offset": 12,
+          "type": "i32",
+          "a": 0.001,
+          "unit": "m",
+          "format": "%.3lf"
+        },
+        {
+          "name": "e",
+          "offset": 16,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "n",
+          "offset": 20,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "u",
+          "offset": 24,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "inc",
+          "offset": 28,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "deg",
+          "offset": 32,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.3lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-MISSFIXG2",
+      "classId": "0x50",
+      "packetId": "0x94",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "intCnt",
+          "offset": 8,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "floatCnt",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "otherCnt",
+          "offset": 10,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "errCnt",
+          "offset": 11,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "resetCnt",
+          "offset": 12,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "errThre",
+          "offset": 13,
+          "type": "u8",
+          "unit": "cm",
+          "format": "%d"
+        },
+        {
+          "name": "baselineCfg",
+          "offset": 14,
+          "type": "u8",
+          "unit": "cm",
+          "format": "%d"
+        },
+        {
+          "name": "blErrTimeout",
+          "offset": 15,
+          "type": "u8",
+          "unit": "sec",
+          "format": "%d"
+        },
+        {
+          "name": "floatTimeout",
+          "offset": 16,
+          "type": "u8",
+          "unit": "sec",
+          "format": "%d"
+        },
+        {
+          "name": "baselineMeas",
+          "offset": 17,
+          "type": "u8",
+          "unit": "cm",
+          "format": "%d"
+        },
+        {
+          "name": "accBaseline",
+          "offset": 18,
+          "type": "u8",
+          "unit": "cm",
+          "format": "%d"
+        },
+        {
+          "name": "sinceReset",
+          "offset": 19,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-WIFI_SW",
+      "classId": "0x50",
+      "packetId": "0xe0",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "edge",
+          "offset": 8,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "wifisw",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-MS5611_G2",
+      "classId": "0x50",
+      "packetId": "0x9a",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "degC",
+          "format": "%.2lf"
+        },
+        {
+          "name": "pres",
+          "offset": 10,
+          "type": "i32",
+          "unit": "mbar",
+          "format": "%lf"
+        },
+        {
+          "name": "d1",
+          "offset": 14,
+          "type": "u32",
+          "format": "%d"
+        },
+        {
+          "name": "d2",
+          "offset": 18,
+          "type": "u32",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-SHT31_G2",
+      "classId": "0x50",
+      "packetId": "0x88",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i8",
+          "unit": "degC",
+          "format": "%d"
+        },
+        {
+          "name": "humidity",
+          "offset": 9,
+          "type": "i8",
+          "unit": "%%",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-LOG-MS4525_G2",
+      "classId": "0x50",
+      "packetId": "0x86",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "a": 1e-09,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.9lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "degC",
+          "format": "%.2lf"
+        },
+        {
+          "name": "pres",
+          "offset": 10,
+          "type": "f32",
+          "unit": "psi",
+          "format": "%.12lf"
+        },
+        {
+          "name": "d1",
+          "offset": 14,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "d2",
+          "offset": 16,
+          "type": "u16",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-RTK",
+      "classId": "0x51",
+      "packetId": "0x10",
+      "fields": [
+        {
+          "name": "week",
+          "offset": 0,
+          "type": "f64",
+          "item": "GPSWEEK",
+          "format": "%d"
+        },
+        {
+          "name": "tow",
+          "offset": 8,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "latitude",
+          "offset": 16,
+          "type": "f64",
+          "unit": "deg",
+          "item": "LATITUDE",
+          "format": "%.15lf"
+        },
+        {
+          "name": "longitude",
+          "offset": 24,
+          "type": "f64",
+          "unit": "deg",
+          "item": "LONGITUDE",
+          "format": "%.15lf"
+        },
+        {
+          "name": "hae",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m",
+          "item": "HAE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "Q",
+          "offset": 40,
+          "type": "f64",
+          "format": "%d"
+        },
+        {
+          "name": "nSat",
+          "offset": 48,
+          "type": "f64",
+          "item": "NUMSV",
+          "format": "%d"
+        },
+        {
+          "name": "sdn",
+          "offset": 56,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sde",
+          "offset": 64,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdu",
+          "offset": 72,
+          "type": "f64",
+          "unit": "m",
+          "item": "VACC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdne",
+          "offset": 80,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdeu",
+          "offset": 88,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdun",
+          "offset": 96,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "age",
+          "offset": 104,
+          "type": "f64",
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "ratio",
+          "offset": 112,
+          "type": "f64",
+          "format": "%.3lf"
+        },
+        {
+          "name": "vn",
+          "offset": 120,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VN",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ve",
+          "offset": 128,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "vu",
+          "offset": 136,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VU",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdvn",
+          "offset": 144,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdve",
+          "offset": 152,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdvu",
+          "offset": 160,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdvne",
+          "offset": 168,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdveu",
+          "offset": 176,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdvun",
+          "offset": 184,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "solStatus",
+          "type": "u8",
+          "item": "SOLSTATUS",
+          "format": "%d",
+          "expr": "w2r_post_rtk_sol(Q)"
+        },
+        {
+          "name": "hacc",
+          "type": "f64",
+          "unit": "m",
+          "item": "HACC",
+          "format": "%.4lf",
+          "expr": "std::sqrt(sdn*sdn+sde*sde)"
+        },
+        {
+          "name": "sacc",
+          "type": "f64",
+          "unit": "m/s",
+          "item": "SACC",
+          "format": "%.4lf",
+          "expr": "std::sqrt(sdvn*sdvn+sdve*sdve+sdvu*sdvu)"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-MB",
+      "classId": "0x51",
+      "packetId": "0x13",
+      "fields": [
+        {
+          "name": "week",
+          "offset": 0,
+          "type": "f64",
+          "item": "GPSWEEK",
+          "format": "%d"
+        },
+        {
+          "name": "tow",
+          "offset": 8,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "E",
+          "offset": 16,
+          "type": "f64",
+          "unit": "m",
+          "item": "VECE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "N",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m",
+          "item": "VECN",
+          "format": "%.4lf"
+        },
+        {
+          "name": "U",
+          "offset": 32,
+          "type": "f64",
+          "scale": -1.0,
+          "unit": "m",
+          "item": "VECD",
+          "format": "%.4lf"
+        },
+        {
+          "name": "Q",
+          "offset": 40,
+          "type": "f64",
+          "format": "%d"
+        },
+        {
+          "name": "nSat",
+          "offset": 48,
+          "type": "f64",
+          "item": "NUMSV",
+          "format": "%d"
+        },
+        {
+          "name": "sde",
+          "offset": 56,
+          "type": "f64",
+          "unit": "m",
+          "item": "VECEACC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdn",
+          "offset": 64,
+          "type": "f64",
+          "unit": "m",
+          "item": "VECNACC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdu",
+          "offset": 72,
+          "type": "f64",
+          "scale": -1.0,
+          "unit": "m",
+          "item": "VECDACC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdne",
+          "offset": 80,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdeu",
+          "offset": 88,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sdun",
+          "offset": 96,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "age",
+          "offset": 104,
+          "type": "f64",
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "ratio",
+          "offset": 112,
+          "type": "f64",
+          "format": "%.3lf"
+        },
+        {
+          "name": "solStatus",
+          "type": "u8",
+          "item": "SOLSTATUS",
+          "format": "%d",
+          "expr": "w2r_post_rtk_sol(Q)"
+        },
+        {
+          "name": "length",
+          "type": "f64",
+          "unit": "m",
+          "format": "%.3lf",
+          "expr": "std::sqrt(E*E+N*N+U*U)"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-CORIMUR{i}",
+      "classId": "0x51",
+      "packetId": "0x20",
+      "repeat": {
+        "var": "i",
+        "count": 16,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "local",
+          "offset": 8,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "rawTemp",
+          "offset": 16,
+          "type": "f32",
+          "unit": "degC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 20,
+          "type": "f32",
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 24,
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.8lf"
+        },
+        {
+          "name": "wy",
+          "offset": 32,
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.8lf"
+        },
+        {
+          "name": "wz",
+          "offset": 40,
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ax",
+          "offset": 48,
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 56,
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 64,
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "flags",
+          "offset": 72,
+          "type": "u32",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-CMBIMUR",
+      "classId": "0x51",
+      "packetId": "0x30",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "local",
+          "offset": 8,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "rawTemp",
+          "offset": 16,
+          "type": "f32",
+          "unit": "degC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 20,
+          "type": "f32",
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 24,
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.8lf"
+        },
+        {
+          "name": "wy",
+          "offset": 32,
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.8lf"
+        },
+        {
+          "name": "wz",
+          "offset": 40,
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ax",
+          "offset": 48,
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 56,
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 64,
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "flags",
+          "offset": 72,
+          "type": "u32",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-CORIMUD{i}",
+      "classId": "0x51",
+      "packetId": "0x40",
+      "repeat": {
+        "var": "i",
+        "count": 16,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "local",
+          "offset": 8,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "rawTemp",
+          "offset": 16,
+          "type": "f32",
+          "unit": "degC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 20,
+          "type": "f32",
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "dax",
+          "offset": 24,
+          "type": "f64",
+          "unit": "rad",
+          "item": "DANGX_R",
+          "format": "%.8lf"
+        },
+        {
+          "name": "day",
+          "offset": 32,
+          "type": "f64",
+          "unit": "rad",
+          "item": "DANGY_R",
+          "format": "%.8lf"
+        },
+        {
+          "name": "daz",
+          "offset": 40,
+          "type": "f64",
+          "unit": "rad",
+          "item": "DANGZ_R",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvx",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "DVELX_M",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvy",
+          "offset": 56,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "DVELY_M",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvz",
+          "offset": 64,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "DVELZ_M",
+          "format": "%.8lf"
+        },
+        {
+          "name": "flags",
+          "offset": 72,
+          "type": "u32",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-VAL-SCALE{i}",
+      "classId": "0x51",
+      "packetId": "0x60",
+      "repeat": {
+        "var": "i",
+        "count": 17,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "refWx",
+          "offset": 8,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "refWy",
+          "offset": 16,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "refWz",
+          "offset": 24,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "wx",
+          "offset": 32,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "wy",
+          "offset": 40,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "wz",
+          "offset": 48,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "refAx",
+          "offset": 56,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "refAy",
+          "offset": 64,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "refAz",
+          "offset": 72,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ax",
+          "offset": 80,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ay",
+          "offset": 88,
+          "type": "f64",
+          "format": "%.6lf"
+        },
+        {
+          "name": "az",
+          "offset": 96,
+          "type": "f64",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-AHRS",
+      "classId": "0x51",
+      "packetId": "0x15",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll",
+          "offset": 8,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "ROLL",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 12,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "PITCH",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "YAW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgx",
+          "offset": 20,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgy",
+          "offset": 24,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgz",
+          "offset": 28,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdRoll",
+          "offset": 32,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdPitch",
+          "offset": 36,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdYaw",
+          "offset": 40,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdBgx",
+          "offset": 44,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdBgy",
+          "offset": 48,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdBgz",
+          "offset": 52,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "a_score",
+          "offset": 56,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "r_score",
+          "offset": 60,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 64,
+          "type": "u32",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-AHRSQ",
+      "classId": "0x51",
+      "packetId": "0x18",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "Q0",
+          "offset": 8,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "Q1",
+          "offset": 12,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "Q2",
+          "offset": 16,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "Q3",
+          "offset": 20,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgx",
+          "offset": 24,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgy",
+          "offset": 28,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgz",
+          "offset": 32,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdQ0",
+          "offset": 36,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdQ1",
+          "offset": 40,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdQ2",
+          "offset": 44,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdQ3",
+          "offset": 48,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdBgx",
+          "offset": 52,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdBgy",
+          "offset": 56,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdBgz",
+          "offset": 60,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "a_score",
+          "offset": 64,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "r_score",
+          "offset": 68,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "heading0",
+          "offset": 72,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 76,
+          "type": "u32",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-AHRSYAW",
+      "classId": "0x51",
+      "packetId": "0x16",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "rel_hx",
+          "offset": 8,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "rel_y",
+          "offset": 12,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "heading0",
+          "offset": 20,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-INS",
+      "classId": "0x51",
+      "packetId": "0x17",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "latitude",
+          "offset": 8,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LATITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "longitude",
+          "offset": 16,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LONGITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "altitude",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m",
+          "item": "HAE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ve",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VE",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vn",
+          "offset": 40,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VN",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vu",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VU",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll",
+          "offset": 56,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "ROLL",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 64,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "PITCH",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 72,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "YAW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgx",
+          "offset": 80,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgy",
+          "offset": 88,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgz",
+          "offset": 96,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bax",
+          "offset": 104,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bay",
+          "offset": 112,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "baz",
+          "offset": 120,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "n_sd",
+          "offset": 128,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "e_sd",
+          "offset": 132,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "u_sd",
+          "offset": 136,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ve_sd",
+          "offset": 140,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vn_sd",
+          "offset": 144,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vu_sd",
+          "offset": 148,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll_sd",
+          "offset": 152,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch_sd",
+          "offset": 156,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw_sd",
+          "offset": 160,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgx_sd",
+          "offset": 164,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgy_sd",
+          "offset": 168,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgz_sd",
+          "offset": 172,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bax_sd",
+          "offset": 176,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bay_sd",
+          "offset": 180,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "baz_sd",
+          "offset": 184,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ratex",
+          "offset": 188,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "BRX_D",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ratey",
+          "offset": 192,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "BRY_D",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ratez",
+          "offset": 196,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "BRZ_D",
+          "format": "%.6lf"
+        },
+        {
+          "name": "acelx",
+          "offset": 200,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "acely",
+          "offset": 204,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "acelz",
+          "offset": 208,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "tilt",
+          "offset": 212,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "tilt_cov",
+          "offset": 216,
+          "type": "f32",
+          "scale": 3282.8063500117414,
+          "unit": "rad^2",
+          "dispUnit": "deg^2",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-INS-POS{i}",
+      "classId": "0x51",
+      "packetId": "0xa0",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "std",
+          "offset": 20,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 32,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 44,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "oc",
+          "offset": 46,
+          "type": "u16",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-INS-VEL{i}",
+      "classId": "0x51",
+      "packetId": "0xa8",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "std",
+          "offset": 20,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 32,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 44,
+          "type": "u32",
+          "format": "%lu"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-INS-HDG{i}",
+      "classId": "0x51",
+      "packetId": "0xb0",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "std",
+          "offset": 12,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 16,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 20,
+          "type": "u32",
+          "format": "%lu"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-POSCMP",
+      "classId": "0x51",
+      "packetId": "0x1a",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "enu0",
+          "offset": 8,
+          "type": "f64",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "enu1",
+          "offset": 32,
+          "type": "f64",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 56,
+          "type": "u32",
+          "format": "%d"
+        },
+        {
+          "name": "dEast",
+          "type": "f64",
+          "unit": "m",
+          "format": "%.6lf",
+          "expr": "enu1[0]-enu0[0]"
+        },
+        {
+          "name": "dNorth",
+          "type": "f64",
+          "unit": "m",
+          "format": "%.6lf",
+          "expr": "enu1[1]-enu0[1]"
+        },
+        {
+          "name": "dUp",
+          "type": "f64",
+          "unit": "m",
+          "format": "%.6lf",
+          "expr": "enu1[2]-enu0[2]"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-VELCMP",
+      "classId": "0x51",
+      "packetId": "0x1b",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "enu0",
+          "offset": 8,
+          "type": "f64",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "enu1",
+          "offset": 32,
+          "type": "f64",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 56,
+          "type": "u32",
+          "format": "%d"
+        },
+        {
+          "name": "dEast",
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.6lf",
+          "expr": "enu1[0]-enu0[0]"
+        },
+        {
+          "name": "dNorth",
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.6lf",
+          "expr": "enu1[1]-enu0[1]"
+        },
+        {
+          "name": "dUp",
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.6lf",
+          "expr": "enu1[2]-enu0[2]"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-CORMAG",
+      "classId": "0x51",
+      "packetId": "0x1c",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "local",
+          "offset": 8,
+          "type": "f64",
+          "unit": "sec",
+          "format": "%.6lf"
+        },
+        {
+          "name": "mx",
+          "offset": 16,
+          "type": "f32",
+          "item": "MAGX",
+          "format": "%.3lf"
+        },
+        {
+          "name": "my",
+          "offset": 20,
+          "type": "f32",
+          "item": "MAGY",
+          "format": "%.3lf"
+        },
+        {
+          "name": "mz",
+          "offset": 24,
+          "type": "f32",
+          "item": "MAGZ",
+          "format": "%.3lf"
+        },
+        {
+          "name": "total",
+          "type": "f64",
+          "format": "%.3lf",
+          "expr": "std::sqrt(mx*mx+my*my+mz*mz)"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-INS-PVAT",
+      "classId": "0x51",
+      "packetId": "0x1d",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "latitude",
+          "offset": 8,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LATITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "longitude",
+          "offset": 16,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LONGITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "altitude",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m",
+          "item": "HAE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ve",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VE",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vn",
+          "offset": 40,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VN",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vu",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VU",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll",
+          "offset": 56,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "ROLL",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 64,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "PITCH",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 72,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "YAW",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-INS-PVAL",
+      "classId": "0x51",
+      "packetId": "0x90",
+      "fields": [
+        {
+          "name": "local",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "latitude",
+          "offset": 8,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LATITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "longitude",
+          "offset": 16,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LONGITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "altitude",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m",
+          "item": "HAE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ve",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VE",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vn",
+          "offset": 40,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VN",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vu",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VU",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll",
+          "offset": 56,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "ROLL",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 64,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "PITCH",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 72,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "YAW",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-RPYCMP",
+      "classId": "0x51",
+      "packetId": "0x1e",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll0",
+          "offset": 8,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch0",
+          "offset": 12,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw0",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll1",
+          "offset": 20,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch1",
+          "offset": 24,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw1",
+          "offset": 28,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yawerr",
+          "offset": 32,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "rolerr",
+          "offset": 36,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "delta",
+          "offset": 40,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 44,
+          "type": "u32",
+          "format": "%d"
+        },
+        {
+          "name": "piterr",
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf",
+          "expr": "pitch1-pitch0"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-RPY",
+      "classId": "0x51",
+      "packetId": "0x1f",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll0",
+          "offset": 8,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "ROLL",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch0",
+          "offset": 12,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "PITCH",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw0",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "YAW",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-ARDU-GPS",
+      "classId": "0x51",
+      "packetId": "0x91",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "scale": 1e-06,
+          "unit": "usec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "instance",
+          "offset": 8,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "status",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "tow",
+          "offset": 10,
+          "type": "u32",
+          "scale": 0.001,
+          "unit": "ms",
+          "item": "GPSTOW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "week",
+          "offset": 14,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        },
+        {
+          "name": "nSat",
+          "offset": 16,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "hdop",
+          "offset": 17,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lat",
+          "offset": 19,
+          "type": "i32",
+          "a": 1e-07,
+          "unit": "deg",
+          "item": "LATITUDE",
+          "format": "%.7lf"
+        },
+        {
+          "name": "lon",
+          "offset": 23,
+          "type": "i32",
+          "a": 1e-07,
+          "unit": "deg",
+          "item": "LONGITUDE",
+          "format": "%.7lf"
+        },
+        {
+          "name": "hae",
+          "offset": 27,
+          "type": "i32",
+          "a": 0.01,
+          "unit": "ms",
+          "format": "%.2lf"
+        },
+        {
+          "name": "gndSpd",
+          "offset": 31,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "gndtrk",
+          "offset": 35,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "vz",
+          "offset": 39,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 43,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "used",
+          "offset": 47,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-ARDU-GPA",
+      "classId": "0x51",
+      "packetId": "0x92",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u64",
+          "scale": 1e-06,
+          "unit": "usec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "instance",
+          "offset": 8,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "vdop",
+          "offset": 9,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "hacc",
+          "offset": 11,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "vacc",
+          "offset": 13,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "sacc",
+          "offset": 15,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "yawAcc",
+          "offset": 17,
+          "type": "f32",
+          "format": "%.4lf"
+        },
+        {
+          "name": "have_vv",
+          "offset": 21,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "sample_ms",
+          "offset": 22,
+          "type": "u32",
+          "format": "%d"
+        },
+        {
+          "name": "delta_ms",
+          "offset": 26,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "undulation",
+          "offset": 28,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "rtcm_used",
+          "offset": 32,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "rtcm_discard",
+          "offset": 34,
+          "type": "u16",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-VEC",
+      "classId": "0x51",
+      "packetId": "0x93",
+      "fields": [
+        {
+          "name": "tow",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vecE",
+          "offset": 8,
+          "type": "f64",
+          "unit": "m",
+          "item": "VECE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "vecN",
+          "offset": 16,
+          "type": "f64",
+          "unit": "m",
+          "item": "VECN",
+          "format": "%.4lf"
+        },
+        {
+          "name": "vecD",
+          "offset": 24,
+          "type": "f64",
+          "a": -1.0,
+          "unit": "m",
+          "item": "VECD",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sigE",
+          "offset": 32,
+          "type": "f32",
+          "unit": "m",
+          "item": "VECEACC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sigN",
+          "offset": 36,
+          "type": "f32",
+          "unit": "m",
+          "item": "VECNACC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sigU",
+          "offset": 40,
+          "type": "f32",
+          "unit": "m",
+          "item": "VECDACC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "heading",
+          "offset": 44,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 48,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "heading_sd",
+          "offset": 52,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "pitch_sd",
+          "offset": 56,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "headingv",
+          "offset": 60,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "pitchv",
+          "offset": 64,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sol",
+          "offset": 68,
+          "type": "u8",
+          "item": "SOLSTATUS",
+          "format": "%d"
+        },
+        {
+          "name": "vecHeading",
+          "type": "f64",
+          "unit": "deg",
+          "item": "YAW",
+          "format": "%.5lf",
+          "expr": "std::atan2(vecN, vecE)*180.0/M_PI"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-POSERR",
+      "classId": "0x51",
+      "packetId": "0x94",
+      "fields": [
+        {
+          "name": "stddev_Ee",
+          "offset": 0,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_Ne",
+          "offset": 8,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_Ue",
+          "offset": 16,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_2De",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_3De",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_Ee",
+          "offset": 40,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_Ne",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_Ue",
+          "offset": 56,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_2De",
+          "offset": 64,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_3De",
+          "offset": 72,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_Ee",
+          "offset": 80,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_Ne",
+          "offset": 88,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_Ue",
+          "offset": 96,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_2De",
+          "offset": 104,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_3De",
+          "offset": 112,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_Ee",
+          "offset": 120,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_Ne",
+          "offset": 128,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_Ue",
+          "offset": 136,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_2De",
+          "offset": 144,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_3De",
+          "offset": 152,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_Ee",
+          "offset": 160,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_Ne",
+          "offset": 168,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_Ue",
+          "offset": 176,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_2De",
+          "offset": 184,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_3De",
+          "offset": 192,
+          "type": "f64",
+          "unit": "m",
+          "format": "%.4lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-VELERR",
+      "classId": "0x51",
+      "packetId": "0x95",
+      "fields": [
+        {
+          "name": "stddev_VEe",
+          "offset": 0,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_VNe",
+          "offset": 8,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_VUe",
+          "offset": 16,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_V2De",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_V3De",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_VEe",
+          "offset": 40,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_VNe",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_VUe",
+          "offset": 56,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_V2De",
+          "offset": 64,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_V3De",
+          "offset": 72,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_VEe",
+          "offset": 80,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_VNe",
+          "offset": 88,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_VUe",
+          "offset": 96,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_V2De",
+          "offset": 104,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_V3De",
+          "offset": 112,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_VEe",
+          "offset": 120,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_VNe",
+          "offset": 128,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_VUe",
+          "offset": 136,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_V2De",
+          "offset": 144,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_V3De",
+          "offset": 152,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_VEe",
+          "offset": 160,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_VNe",
+          "offset": 168,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_VUe",
+          "offset": 176,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_V2De",
+          "offset": 184,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_V3De",
+          "offset": 192,
+          "type": "f64",
+          "unit": "m/s",
+          "format": "%.4lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-RPYERR",
+      "classId": "0x51",
+      "packetId": "0x96",
+      "fields": [
+        {
+          "name": "stddev_Re",
+          "offset": 0,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_Pe",
+          "offset": 8,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_Ye",
+          "offset": 16,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_Fe",
+          "offset": 24,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_Re",
+          "offset": 32,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_Pe",
+          "offset": 40,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_Ye",
+          "offset": 48,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_Fe",
+          "offset": 56,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_Re",
+          "offset": 64,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_Pe",
+          "offset": 72,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_Ye",
+          "offset": 80,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_Fe",
+          "offset": 88,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_Re",
+          "offset": 96,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_Pe",
+          "offset": 104,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_Ye",
+          "offset": 112,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_Fe",
+          "offset": 120,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_Re",
+          "offset": 128,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_Pe",
+          "offset": 136,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_Ye",
+          "offset": 144,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_Fe",
+          "offset": 152,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.4lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-RATEERR",
+      "classId": "0x51",
+      "packetId": "0x97",
+      "fields": [
+        {
+          "name": "stddev_RXe",
+          "offset": 0,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_RYe",
+          "offset": 8,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_RZe",
+          "offset": 16,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_R2De",
+          "offset": 24,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_R3De",
+          "offset": 32,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_RXe",
+          "offset": 40,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_RYe",
+          "offset": 48,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_RZe",
+          "offset": 56,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_R2De",
+          "offset": 64,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_R3De",
+          "offset": 72,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_RXe",
+          "offset": 80,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_RYe",
+          "offset": 88,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_RZe",
+          "offset": 96,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_R2De",
+          "offset": 104,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_R3De",
+          "offset": 112,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_RXe",
+          "offset": 120,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_RYe",
+          "offset": 128,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_RZe",
+          "offset": 136,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_R2De",
+          "offset": 144,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_R3De",
+          "offset": 152,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_RXe",
+          "offset": 160,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_RYe",
+          "offset": 168,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_RZe",
+          "offset": 176,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_R2De",
+          "offset": 184,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_R3De",
+          "offset": 192,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-RATECMP",
+      "classId": "0x51",
+      "packetId": "0x98",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "RX0",
+          "offset": 8,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RY0",
+          "offset": 16,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RZ0",
+          "offset": 24,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RX1",
+          "offset": 32,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RY1",
+          "offset": 40,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RZ1",
+          "offset": 48,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "flags",
+          "offset": 56,
+          "type": "u32",
+          "format": "%d"
+        },
+        {
+          "name": "dRX",
+          "type": "f64",
+          "unit": "deg/s",
+          "format": "%.4lf",
+          "expr": "RX1-RX0"
+        },
+        {
+          "name": "dRY",
+          "type": "f64",
+          "unit": "deg/s",
+          "format": "%.4lf",
+          "expr": "RY1-RY0"
+        },
+        {
+          "name": "dRZ",
+          "type": "f64",
+          "unit": "deg/s",
+          "format": "%.4lf",
+          "expr": "RZ1-RZ0"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-ACELCMP",
+      "classId": "0x51",
+      "packetId": "0x99",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "AX0",
+          "offset": 8,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "AY0",
+          "offset": 16,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "AZ0",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "AX1",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "AY1",
+          "offset": 40,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "AZ1",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "flags",
+          "offset": 56,
+          "type": "u32",
+          "format": "%d"
+        },
+        {
+          "name": "dAX",
+          "type": "f64",
+          "format": "%.4lf",
+          "expr": "AX1-AX0"
+        },
+        {
+          "name": "dAY",
+          "type": "f64",
+          "format": "%.4lf",
+          "expr": "AY1-AY0"
+        },
+        {
+          "name": "dAZ",
+          "type": "f64",
+          "format": "%.4lf",
+          "expr": "AZ1-AZ0"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-NOTES",
+      "classId": "0x51",
+      "packetId": "0x9a",
+      "fields": [
+        {
+          "name": "notes",
+          "type": "ascii",
+          "item": "TEXT",
+          "format": "%s",
+          "expr": "ascii(6, length-8)"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-LOG",
+      "classId": "0x51",
+      "packetId": "0x9b",
+      "fields": [
+        {
+          "name": "log",
+          "type": "ascii",
+          "item": "TEXT",
+          "format": "%s",
+          "expr": "ascii(6, length-8)"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-ACELERR",
+      "classId": "0x51",
+      "packetId": "0x9c",
+      "fields": [
+        {
+          "name": "stddev_AEe",
+          "offset": 0,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_ANe",
+          "offset": 8,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_AUe",
+          "offset": 16,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_A2De",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "stddev_A3De",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_AEe",
+          "offset": 40,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_ANe",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_AUe",
+          "offset": 56,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_A2De",
+          "offset": 64,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "RMSE_A3De",
+          "offset": 72,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_AEe",
+          "offset": 80,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_ANe",
+          "offset": 88,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_AUe",
+          "offset": 96,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_A2De",
+          "offset": 104,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mean_A3De",
+          "offset": 112,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_AEe",
+          "offset": 120,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_ANe",
+          "offset": 128,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_AUe",
+          "offset": 136,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_A2De",
+          "offset": 144,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "MAE_A3De",
+          "offset": 152,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_AEe",
+          "offset": 160,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_ANe",
+          "offset": 168,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_AUe",
+          "offset": 176,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_A2De",
+          "offset": 184,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        },
+        {
+          "name": "peak_A3De",
+          "offset": 192,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.4lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-PVT",
+      "classId": "0x51",
+      "packetId": "0xdf",
+      "fields": [
+        {
+          "name": "tow",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "week",
+          "offset": 8,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        },
+        {
+          "name": "longitude",
+          "offset": 10,
+          "type": "f64",
+          "unit": "deg",
+          "item": "LONGITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "latitude",
+          "offset": 18,
+          "type": "f64",
+          "unit": "deg",
+          "item": "LATITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "altitude",
+          "offset": 26,
+          "type": "f64",
+          "unit": "m",
+          "item": "HAE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sigmaE",
+          "offset": 34,
+          "type": "f32",
+          "unit": "m",
+          "item": "E_SD",
+          "format": "%.3lf"
+        },
+        {
+          "name": "sigmaN",
+          "offset": 38,
+          "type": "f32",
+          "unit": "m",
+          "item": "N_SD",
+          "format": "%.3lf"
+        },
+        {
+          "name": "sigmaU",
+          "offset": 42,
+          "type": "f32",
+          "unit": "m",
+          "item": "U_SD",
+          "format": "%.3lf"
+        },
+        {
+          "name": "ve",
+          "offset": 46,
+          "type": "f32",
+          "unit": "m/s",
+          "item": "VE",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vn",
+          "offset": 50,
+          "type": "f32",
+          "unit": "m/s",
+          "item": "VN",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vu",
+          "offset": 54,
+          "type": "f32",
+          "unit": "m/s",
+          "item": "VU",
+          "format": "%.6lf"
+        },
+        {
+          "name": "sigmaVE",
+          "offset": 58,
+          "type": "f32",
+          "unit": "m/s",
+          "item": "VE_SD",
+          "format": "%.3lf"
+        },
+        {
+          "name": "sigmaVN",
+          "offset": 62,
+          "type": "f32",
+          "unit": "m/s",
+          "item": "VN_SD",
+          "format": "%.3lf"
+        },
+        {
+          "name": "sigmaVU",
+          "offset": 66,
+          "type": "f32",
+          "unit": "m/s",
+          "item": "VU_SD",
+          "format": "%.3lf"
+        },
+        {
+          "name": "sol",
+          "offset": 70,
+          "type": "u8",
+          "item": "SOLSTATUS",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-INS_ACHI",
+      "classId": "0x51",
+      "packetId": "0xc0",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "chi",
+          "offset": 8,
+          "type": "f32",
+          "count": 8,
+          "format": "%.2lf"
+        },
+        {
+          "name": "stddev",
+          "offset": 40,
+          "type": "f32",
+          "format": "%.2lf"
+        },
+        {
+          "name": "order",
+          "offset": 44,
+          "type": "f32",
+          "count": 3,
+          "format": "%.2lf"
+        },
+        {
+          "name": "angle",
+          "offset": 56,
+          "type": "u8",
+          "count": 3,
+          "format": "%d"
+        },
+        {
+          "name": "flags",
+          "offset": 59,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "decision",
+          "offset": 60,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "resv",
+          "offset": 61,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-POST-FUSED_VEC",
+      "classId": "0x51",
+      "packetId": "0x15",
+      "fields": [
+        {
+          "name": "itow",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "ms",
+          "dispUnit": "sec",
+          "item": "GPSWEEK",
+          "format": "%.3lf"
+        },
+        {
+          "name": "vec",
+          "offset": 4,
+          "type": "f32",
+          "count": 3,
+          "format": "%.4lf"
+        },
+        {
+          "name": "sigma0_sq",
+          "offset": 16,
+          "type": "f32",
+          "format": "%.4lf"
+        },
+        {
+          "name": "cov",
+          "offset": 20,
+          "type": "f32",
+          "count": 6,
+          "format": "%.4lf"
+        },
+        {
+          "name": "sigma",
+          "offset": 44,
+          "type": "u16",
+          "count": 3,
+          "a": 0.001,
+          "dispUnit": "m",
+          "format": "%.3lf"
+        },
+        {
+          "name": "residual",
+          "offset": 50,
+          "type": "u16",
+          "count": 3,
+          "a": 0.001,
+          "dispUnit": "m",
+          "format": "%.3lf"
+        },
+        {
+          "name": "n",
+          "offset": 56,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "OK",
+          "offset": 57,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-NMEA2K-127250",
+      "classId": "0x52",
+      "packetId": "0x10",
+      "fields": [
+        {
+          "name": "canTime",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "time",
+          "offset": 4,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "sid1",
+          "offset": 12,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "sid2",
+          "offset": 13,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "heading",
+          "offset": 14,
+          "type": "u16",
+          "a": 0.005729577951308233,
+          "unit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "deviation",
+          "offset": 16,
+          "type": "i16",
+          "a": 0.005729577951308233,
+          "unit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "variation",
+          "offset": 18,
+          "type": "i16",
+          "a": 0.005729577951308233,
+          "unit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "flag8",
+          "offset": 20,
+          "type": "u8",
+          "hidden": true
+        },
+        {
+          "name": "flag",
+          "type": "u8",
+          "format": "%d",
+          "expr": "flag8 & 3"
+        },
+        {
+          "name": "enu_yaw",
+          "type": "f64",
+          "unit": "deg",
+          "item": "YAW",
+          "format": "%.4lf",
+          "expr": "enu_yaw_deg(heading)"
+        }
+      ]
+    },
+    {
+      "name": "W2R-NMEA2K-127251",
+      "classId": "0x52",
+      "packetId": "0x11",
+      "fields": [
+        {
+          "name": "canTime",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "time",
+          "offset": 4,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "sid1",
+          "offset": 12,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "sid2",
+          "offset": 13,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "rate",
+          "offset": 14,
+          "type": "i32",
+          "a": 1.7904931097838224e-06,
+          "unit": "deg/s",
+          "format": "%.4lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-NMEA2K-127252",
+      "classId": "0x52",
+      "packetId": "0x12",
+      "fields": [
+        {
+          "name": "canTime",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "time",
+          "offset": 4,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "sid1",
+          "offset": 12,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "sid2",
+          "offset": 13,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "heave",
+          "offset": 14,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "m",
+          "format": "%.2lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-NMEA2K-129029",
+      "classId": "0x52",
+      "packetId": "0x13",
+      "fields": [
+        {
+          "name": "canTime",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "time",
+          "offset": 4,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "sid1",
+          "offset": 12,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "sid2",
+          "offset": 13,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "date",
+          "offset": 14,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "time2",
+          "offset": 16,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "format": "%.4lf"
+        },
+        {
+          "name": "latitude",
+          "offset": 20,
+          "type": "i64",
+          "a": 1e-16,
+          "unit": "deg",
+          "item": "LATITUDE",
+          "format": "%.16lf"
+        },
+        {
+          "name": "longitude",
+          "offset": 28,
+          "type": "i64",
+          "a": 1e-16,
+          "unit": "deg",
+          "item": "LONGITUDE",
+          "format": "%.16lf"
+        },
+        {
+          "name": "altitude",
+          "offset": 36,
+          "type": "i64",
+          "a": 1e-06,
+          "unit": "m",
+          "item": "HAE",
+          "format": "%.6lf"
+        },
+        {
+          "name": "typeFix",
+          "offset": 44,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "resv",
+          "offset": 45,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "nSv",
+          "offset": 46,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "hdop",
+          "offset": 47,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "pdop",
+          "offset": 49,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "geoid",
+          "offset": 51,
+          "type": "i32",
+          "format": "%d"
+        },
+        {
+          "name": "refType",
+          "offset": 55,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "refId",
+          "offset": 56,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "age",
+          "offset": 58,
+          "type": "u16",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-NMEA2K-127257",
+      "classId": "0x52",
+      "packetId": "0x14",
+      "fields": [
+        {
+          "name": "canTime",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "time",
+          "offset": 4,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "sid1",
+          "offset": 12,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "sid2",
+          "offset": 13,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "yaw",
+          "offset": 14,
+          "type": "i16",
+          "a": 0.005729577951308233,
+          "unit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 16,
+          "type": "i16",
+          "a": 0.005729577951308233,
+          "unit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "roll",
+          "offset": 18,
+          "type": "i16",
+          "a": 0.005729577951308233,
+          "unit": "deg",
+          "item": "ROLL",
+          "format": "%.4lf"
+        },
+        {
+          "name": "enu_pitch",
+          "type": "f64",
+          "unit": "deg",
+          "item": "PITCH",
+          "format": "%.4lf",
+          "expr": "-pitch"
+        },
+        {
+          "name": "enu_yaw",
+          "type": "f64",
+          "unit": "deg",
+          "item": "YAW",
+          "format": "%.4lf",
+          "expr": "enu_yaw_deg(yaw)"
+        }
+      ]
+    },
+    {
+      "name": "W2R-NMEA2K-126992",
+      "classId": "0x52",
+      "packetId": "0x15",
+      "fields": [
+        {
+          "name": "canTime",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "time",
+          "offset": 4,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "sid1",
+          "offset": 12,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "sid2",
+          "offset": 13,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "source8",
+          "offset": 14,
+          "type": "u8",
+          "hidden": true
+        },
+        {
+          "name": "date",
+          "offset": 15,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "time2",
+          "offset": 17,
+          "type": "u32",
+          "format": "%d"
+        },
+        {
+          "name": "source",
+          "type": "u8",
+          "format": "%d",
+          "expr": "source8 & 0x0f"
+        },
+        {
+          "name": "utc",
+          "type": "f64",
+          "unit": "sec",
+          "format": "%.4lf",
+          "expr": "(double)(date) * 7.0 * 24.0 * 3600.0 + (double)(time2) * 1.0e-4"
+        },
+        {
+          "name": "week",
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d",
+          "expr": "(date-3657)/7"
+        },
+        {
+          "name": "dow",
+          "type": "u8",
+          "format": "%d",
+          "expr": "(date-3657)%7"
+        },
+        {
+          "name": "tow",
+          "type": "u32",
+          "item": "GPSTOW",
+          "format": "%.4lf",
+          "expr": "(dow*24.0*3600.0)+time2*1e-4"
+        }
+      ]
+    },
+    {
+      "name": "W2R-NMEA2K-129026",
+      "classId": "0x52",
+      "packetId": "0x16",
+      "fields": [
+        {
+          "name": "canTime",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "format": "%.3lf"
+        },
+        {
+          "name": "time",
+          "offset": 4,
+          "type": "f64",
+          "unit": "sec",
+          "format": "%.6lf"
+        },
+        {
+          "name": "sid1",
+          "offset": 12,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "sid2",
+          "offset": 13,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "ref8",
+          "offset": 14,
+          "type": "u8",
+          "hidden": true
+        },
+        {
+          "name": "cog",
+          "offset": 15,
+          "type": "u16",
+          "a": 0.005729577951308233,
+          "unit": "deg",
+          "format": "%.4lf"
+        },
+        {
+          "name": "sog",
+          "offset": 17,
+          "type": "u16",
+          "a": 0.01,
+          "unit": "m/s",
+          "format": "%.2lf"
+        },
+        {
+          "name": "ref",
+          "type": "u8",
+          "format": "%d",
+          "expr": "ref8 & 3"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-SYNC",
+      "classId": "0xea",
+      "packetId": "0x08",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "iTOW",
+          "offset": 4,
+          "type": "u32",
+          "scale": 0.001,
+          "unit": "ms",
+          "dispUnit": "sec",
+          "item": "GPSTOW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "week",
+          "offset": 8,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-IMU20",
+      "classId": "0xea",
+      "packetId": "0x10",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 4,
+          "type": "i16",
+          "a": 0.007548309178743962,
+          "b": 25.0,
+          "unit": "degC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ax",
+          "offset": 6,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay",
+          "offset": 8,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az",
+          "offset": 10,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx",
+          "offset": 12,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy",
+          "offset": 14,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz",
+          "offset": 16,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime",
+          "offset": 18,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lsbx",
+          "offset": 20,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsby",
+          "offset": 21,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsbz",
+          "offset": 22,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "gyrox",
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf",
+          "expr": "icm42688_extend20(wx, lsbx & 0x0f) / 262.0"
+        },
+        {
+          "name": "gyroy",
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf",
+          "expr": "icm42688_extend20(wy, lsby & 0x0f) / 262.0"
+        },
+        {
+          "name": "gyroz",
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf",
+          "expr": "icm42688_extend20(wz, lsbz & 0x0f) / 262.0"
+        },
+        {
+          "name": "acelx",
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCX_G",
+          "format": "%.8lf",
+          "expr": "icm42688_extend20(ax, (lsbx>>4) & 0x0f)/32768.0"
+        },
+        {
+          "name": "acely",
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCY_G",
+          "format": "%.8lf",
+          "expr": "icm42688_extend20(ay, (lsby>>4) & 0x0f)/32768.0"
+        },
+        {
+          "name": "acelz",
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCZ_G",
+          "format": "%.8lf",
+          "expr": "icm42688_extend20(az, (lsbz>>4) & 0x0f)/32768.0"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-IMU16",
+      "classId": "0xea",
+      "packetId": "0x11",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 4,
+          "type": "i16",
+          "a": 0.007548309178743962,
+          "b": 25.0,
+          "unit": "degC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ax",
+          "offset": 6,
+          "type": "i16",
+          "a": 0.00048828125,
+          "unit": "g",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.00048828125,
+          "unit": "g",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 10,
+          "type": "i16",
+          "a": 0.00048828125,
+          "unit": "g",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "wx",
+          "offset": 12,
+          "type": "i16",
+          "a": 0.015625,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wy",
+          "offset": 14,
+          "type": "i16",
+          "a": 0.015625,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wz",
+          "offset": 16,
+          "type": "i16",
+          "a": 0.015625,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "imutime",
+          "offset": 18,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lsbx",
+          "offset": 20,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsby",
+          "offset": 21,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsbz",
+          "offset": 22,
+          "type": "u8",
+          "format": "%02x"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-MAG",
+      "classId": "0xea",
+      "packetId": "0x20",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 4,
+          "type": "i8",
+          "format": "%d"
+        },
+        {
+          "name": "mx16",
+          "offset": 5,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "my16",
+          "offset": 7,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "mz16",
+          "offset": 9,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lower",
+          "offset": 11,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "mx",
+          "type": "i32",
+          "format": "%d",
+          "expr": "(int32_t)((uint32_t)mx16<<2 | ((lower>>4) & 3)) -131072"
+        },
+        {
+          "name": "my",
+          "type": "i32",
+          "format": "%d",
+          "expr": "(int32_t)((uint32_t)my16<<2 | ((lower>>2) & 3))-131072"
+        },
+        {
+          "name": "mz",
+          "type": "i32",
+          "format": "%d",
+          "expr": "(int32_t)((uint32_t)mz16<<2 | (lower & 3))-131072"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-IMU16_1K",
+      "classId": "0xea",
+      "packetId": "0x13",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp2",
+          "offset": 4,
+          "type": "i16",
+          "a": 0.007548309178743962,
+          "b": 25.0,
+          "unit": "degC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ax",
+          "offset": 6,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay",
+          "offset": 8,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az",
+          "offset": 10,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx",
+          "offset": 12,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy",
+          "offset": 14,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz",
+          "offset": 16,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime",
+          "offset": 18,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "ax1",
+          "offset": 20,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay1",
+          "offset": 22,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az1",
+          "offset": 24,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx1",
+          "offset": 26,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy1",
+          "offset": 28,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz1",
+          "offset": 30,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime1",
+          "offset": 32,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "ax2",
+          "offset": 34,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay2",
+          "offset": 36,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az2",
+          "offset": 38,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx2",
+          "offset": 40,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy2",
+          "offset": 42,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz2",
+          "offset": 44,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime2",
+          "offset": 46,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "ax3",
+          "offset": 48,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay3",
+          "offset": 50,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az3",
+          "offset": 52,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx3",
+          "offset": 54,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy3",
+          "offset": 56,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz3",
+          "offset": 58,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime3",
+          "offset": 60,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "ax4",
+          "offset": 62,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay4",
+          "offset": 64,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az4",
+          "offset": 66,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx4",
+          "offset": 68,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy4",
+          "offset": 70,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz4",
+          "offset": 72,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime4",
+          "offset": 74,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "dt1",
+          "offset": 76,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "dt2",
+          "offset": 77,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "dt3",
+          "offset": 78,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "dt4",
+          "offset": 79,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "flags",
+          "offset": 80,
+          "type": "u8",
+          "format": "%02x"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-IMU20_1K",
+      "classId": "0xea",
+      "packetId": "0x12",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp2",
+          "offset": 4,
+          "type": "i16",
+          "a": 0.007548309178743962,
+          "b": 25.0,
+          "unit": "degC",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ax",
+          "offset": 6,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay",
+          "offset": 8,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az",
+          "offset": 10,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx",
+          "offset": 12,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy",
+          "offset": 14,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz",
+          "offset": 16,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime",
+          "offset": 18,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lsbx",
+          "offset": 20,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsby",
+          "offset": 21,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsbz",
+          "offset": 22,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "ax1",
+          "offset": 23,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay1",
+          "offset": 25,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az1",
+          "offset": 27,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx1",
+          "offset": 29,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy1",
+          "offset": 31,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz1",
+          "offset": 33,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime1",
+          "offset": 35,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lsbx1",
+          "offset": 37,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsby1",
+          "offset": 38,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsbz1",
+          "offset": 39,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "ax2",
+          "offset": 40,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay2",
+          "offset": 42,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az2",
+          "offset": 44,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx2",
+          "offset": 46,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy2",
+          "offset": 48,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz2",
+          "offset": 50,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime2",
+          "offset": 52,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lsbx2",
+          "offset": 54,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsby2",
+          "offset": 55,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsbz2",
+          "offset": 56,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "ax3",
+          "offset": 57,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay3",
+          "offset": 59,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az3",
+          "offset": 61,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx3",
+          "offset": 63,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy3",
+          "offset": 65,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz3",
+          "offset": 67,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime3",
+          "offset": 69,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lsbx3",
+          "offset": 71,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsby3",
+          "offset": 72,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsbz3",
+          "offset": 73,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "ax4",
+          "offset": 74,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay4",
+          "offset": 76,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az4",
+          "offset": 78,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx4",
+          "offset": 80,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy4",
+          "offset": 82,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz4",
+          "offset": 84,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "imutime4",
+          "offset": 86,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "lsbx4",
+          "offset": 88,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsby4",
+          "offset": 89,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "lsbz4",
+          "offset": 90,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "dt1",
+          "offset": 91,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "dt2",
+          "offset": 92,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "dt3",
+          "offset": 93,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "dt4",
+          "offset": 94,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "flags",
+          "offset": 95,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "gyrox",
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf",
+          "expr": "icm42688_extend20(wx, lsbx & 0x0f) / 262.0"
+        },
+        {
+          "name": "gyroy",
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf",
+          "expr": "icm42688_extend20(wy, lsby & 0x0f) / 262.0"
+        },
+        {
+          "name": "gyroz",
+          "type": "f64",
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf",
+          "expr": "icm42688_extend20(wz, lsbz & 0x0f) / 262.0"
+        },
+        {
+          "name": "acelx",
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCX_G",
+          "format": "%.8lf",
+          "expr": "icm42688_extend20(ax, (lsbx>>4) & 0x0f)/32768.0"
+        },
+        {
+          "name": "acely",
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCY_G",
+          "format": "%.8lf",
+          "expr": "icm42688_extend20(ay, (lsby>>4) & 0x0f)/32768.0"
+        },
+        {
+          "name": "acelz",
+          "type": "f64",
+          "unit": "g",
+          "item": "ACCZ_G",
+          "format": "%.8lf",
+          "expr": "icm42688_extend20(az, (lsbz>>4) & 0x0f)/32768.0"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-PRES",
+      "classId": "0xea",
+      "packetId": "0x30",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "pres",
+          "offset": 4,
+          "type": "i32",
+          "a": 0.01,
+          "unit": "mbar",
+          "format": "%.2lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "degC",
+          "format": "%.2lf"
+        },
+        {
+          "name": "pres_z",
+          "type": "f64",
+          "unit": "m",
+          "format": "%.2lf",
+          "expr": "44330.0 * (1.0- pow(pres/1013.25, 1.0/5.255))"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-UID",
+      "classId": "0xea",
+      "packetId": "0x06",
+      "fields": [
+        {
+          "name": "version",
+          "offset": 0,
+          "type": "u16",
+          "format": "%04x"
+        },
+        {
+          "name": "esp_uid",
+          "offset": 2,
+          "type": "u8",
+          "count": 8,
+          "format": "%02x"
+        },
+        {
+          "name": "sram_uid",
+          "offset": 10,
+          "type": "u8",
+          "count": 8,
+          "format": "%02x"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-PRESROM",
+      "classId": "0xea",
+      "packetId": "0x07",
+      "fields": [
+        {
+          "name": "pres_rom",
+          "offset": 0,
+          "type": "u8",
+          "count": 8,
+          "format": "%02x"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-CAL",
+      "classId": "0xea",
+      "packetId": "0x03",
+      "fields": [
+        {
+          "name": "options",
+          "offset": 0,
+          "type": "u16",
+          "format": "%04x"
+        },
+        {
+          "name": "gyro",
+          "offset": 2,
+          "type": "f64",
+          "count": 12,
+          "format": "%.10lf"
+        },
+        {
+          "name": "acel",
+          "offset": 98,
+          "type": "f64",
+          "count": 12,
+          "format": "%.10lf"
+        },
+        {
+          "name": "mag",
+          "offset": 194,
+          "type": "f64",
+          "count": 12,
+          "format": "%.10lf"
+        },
+        {
+          "name": "gyroTime",
+          "offset": 290,
+          "type": "f32",
+          "format": "%.10f"
+        },
+        {
+          "name": "acelTime",
+          "offset": 294,
+          "type": "f32",
+          "format": "%.10f"
+        },
+        {
+          "name": "magTime",
+          "offset": 298,
+          "type": "f32",
+          "format": "%.10f"
+        },
+        {
+          "name": "imu2ant",
+          "offset": 302,
+          "type": "f32",
+          "count": 3,
+          "format": "%.5lf"
+        },
+        {
+          "name": "prefix",
+          "offset": 314,
+          "type": "u8",
+          "count": 8,
+          "format": "%c"
+        },
+        {
+          "name": "vbatOfs",
+          "offset": 322,
+          "type": "i16",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-SINF",
+      "classId": "0xea",
+      "packetId": "0x02",
+      "fields": [
+        {
+          "name": "pcbType",
+          "offset": 0,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "options",
+          "offset": 1,
+          "type": "u16",
+          "format": "%04x"
+        },
+        {
+          "name": "gyroLsb",
+          "offset": 3,
+          "type": "f32",
+          "format": "%.4f"
+        },
+        {
+          "name": "acelLsb",
+          "offset": 7,
+          "type": "f32",
+          "format": "%.4f"
+        },
+        {
+          "name": "mag2body",
+          "offset": 11,
+          "type": "f32",
+          "count": 4,
+          "format": "%.10f"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-LOG",
+      "classId": "0xea",
+      "packetId": "0x85",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "slog",
+          "offset": 4,
+          "type": "i8",
+          "format": "%d"
+        },
+        {
+          "name": "sol3_nSat5",
+          "offset": 5,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "vAcc",
+          "offset": 6,
+          "type": "u8",
+          "a": 0.1,
+          "unit": "m",
+          "format": "%.1lf"
+        },
+        {
+          "name": "lat",
+          "offset": 7,
+          "type": "i32",
+          "a": 1e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "lon",
+          "offset": 11,
+          "type": "i32",
+          "a": 1e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "msl",
+          "offset": 15,
+          "type": "i16",
+          "a": 0.2,
+          "unit": "m",
+          "format": "%.1lf"
+        },
+        {
+          "name": "pres",
+          "offset": 17,
+          "type": "i32",
+          "a": 0.01,
+          "unit": "mbar",
+          "format": "%.2lf"
+        },
+        {
+          "name": "ptemp",
+          "offset": 21,
+          "type": "i8",
+          "unit": "degC",
+          "format": "%d"
+        },
+        {
+          "name": "itemp",
+          "offset": 22,
+          "type": "i8",
+          "unit": "degC",
+          "format": "%d"
+        },
+        {
+          "name": "resv0",
+          "offset": 23,
+          "type": "i8",
+          "format": "%d"
+        },
+        {
+          "name": "resv",
+          "offset": 24,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "imuFlags",
+          "offset": 25,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "nMag",
+          "offset": 26,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "nPres",
+          "offset": 27,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "nGNSS",
+          "offset": 28,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "nSync",
+          "offset": 29,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "nIMU",
+          "offset": 30,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "pBlock",
+          "offset": 32,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "pBlockTrig",
+          "offset": 34,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "vbat",
+          "offset": 36,
+          "type": "u16",
+          "a": 0.01,
+          "unit": "V",
+          "format": "%.2lf"
+        },
+        {
+          "name": "nSat",
+          "type": "u8",
+          "format": "%d",
+          "expr": "sol3_nSat5 & 0x1f"
+        },
+        {
+          "name": "sol",
+          "type": "u8",
+          "item": "SOLSTATUS",
+          "format": "%d",
+          "expr": "sol3_nSat5>>5"
+        }
+      ]
+    },
+    {
+      "name": "W2R-RCT-ADIS16477",
+      "classId": "0xea",
+      "packetId": "0x1a",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 4,
+          "type": "i32",
+          "a": 3.814697265625e-07,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wy",
+          "offset": 8,
+          "type": "i32",
+          "a": 3.814697265625e-07,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wz",
+          "offset": 12,
+          "type": "i32",
+          "a": 3.814697265625e-07,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "ax",
+          "offset": 16,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 20,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 24,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dax",
+          "offset": 28,
+          "type": "i32",
+          "a": 3.3527612686157227e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "day",
+          "offset": 32,
+          "type": "i32",
+          "a": 3.3527612686157227e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "daz",
+          "offset": 36,
+          "type": "i32",
+          "a": 3.3527612686157227e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "dvx",
+          "offset": 40,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvy",
+          "offset": 44,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvz",
+          "offset": 48,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "temp",
+          "offset": 52,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "diag",
+          "offset": 54,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cnt",
+          "offset": 55,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-INS-SOL",
+      "classId": "0x4C",
+      "packetId": "0x17",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "latitude",
+          "offset": 8,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LATITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "longitude",
+          "offset": 16,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LONGITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "altitude",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m",
+          "item": "HAE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ve",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VE",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vn",
+          "offset": 40,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VN",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vu",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VU",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll",
+          "offset": 56,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "ROLL",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 64,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "PITCH",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 72,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "YAW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgx",
+          "offset": 80,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgy",
+          "offset": 88,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgz",
+          "offset": 96,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bax",
+          "offset": 104,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bay",
+          "offset": 112,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "baz",
+          "offset": 120,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "n_sd",
+          "offset": 128,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "e_sd",
+          "offset": 132,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "u_sd",
+          "offset": 136,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ve_sd",
+          "offset": 140,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vn_sd",
+          "offset": 144,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vu_sd",
+          "offset": 148,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll_sd",
+          "offset": 152,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch_sd",
+          "offset": 156,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw_sd",
+          "offset": 160,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgx_sd",
+          "offset": 164,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgy_sd",
+          "offset": 168,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgz_sd",
+          "offset": 172,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bax_sd",
+          "offset": 176,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bay_sd",
+          "offset": 180,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "baz_sd",
+          "offset": 184,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ratex",
+          "offset": 188,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "BRX_D",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ratey",
+          "offset": 192,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "BRY_D",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ratez",
+          "offset": 196,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "BRZ_D",
+          "format": "%.6lf"
+        },
+        {
+          "name": "acelx",
+          "offset": 200,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "acely",
+          "offset": 204,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "acelz",
+          "offset": 208,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "alpha",
+          "offset": 212,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "posAge",
+          "offset": 216,
+          "type": "f32",
+          "unit": "sec",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-INS-POS{i}",
+      "classId": "0x4C",
+      "packetId": "0xa0",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "std",
+          "offset": 20,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 32,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 44,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "oc",
+          "offset": 46,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "chisq",
+          "offset": 48,
+          "type": "f32",
+          "format": "%.2lf"
+        },
+        {
+          "name": "po",
+          "offset": 52,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-INS-VEL{i}",
+      "classId": "0x4C",
+      "packetId": "0xa8",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "std",
+          "offset": 20,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 32,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 44,
+          "type": "u32",
+          "format": "%lu"
+        }
+      ]
+    },
+    {
+      "name": "W2R-INS-HDG{i}",
+      "classId": "0x4C",
+      "packetId": "0xb0",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "std",
+          "offset": 12,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 16,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 20,
+          "type": "u32",
+          "format": "%lu"
+        }
+      ]
+    },
+    {
+      "name": "W2R-INS-MAG",
+      "classId": "0x4C",
+      "packetId": "0x1c",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "wx",
+          "offset": 8,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "wy",
+          "offset": 12,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "wz",
+          "offset": 16,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "mx",
+          "offset": 20,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "my",
+          "offset": 24,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "mz",
+          "offset": 28,
+          "type": "f32",
+          "format": "%.3lf"
+        },
+        {
+          "name": "fstd",
+          "offset": 32,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "format": "%.3lf"
+        },
+        {
+          "name": "total",
+          "type": "f64",
+          "format": "%.3lf",
+          "expr": "std::sqrt(mx*mx+my*my+mz*mz)"
+        }
+      ]
+    },
+    {
+      "name": "W2R-INS-ACHI",
+      "classId": "0x4C",
+      "packetId": "0xc0",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "chi",
+          "offset": 8,
+          "type": "f32",
+          "count": 8,
+          "format": "%.2lf"
+        },
+        {
+          "name": "stddev",
+          "offset": 40,
+          "type": "f32",
+          "format": "%.2lf"
+        },
+        {
+          "name": "order",
+          "offset": 44,
+          "type": "f32",
+          "count": 3,
+          "format": "%.2lf"
+        },
+        {
+          "name": "angle",
+          "offset": 56,
+          "type": "u8",
+          "count": 3,
+          "format": "%d"
+        },
+        {
+          "name": "flags",
+          "offset": 59,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "decision",
+          "offset": 60,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "resv",
+          "offset": 61,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "W2R-INS-VRU",
+      "classId": "0x4c",
+      "packetId": "0xc1",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "deg",
+          "format": "%.2lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 10,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "deg",
+          "format": "%.2lf"
+        },
+        {
+          "name": "bgx",
+          "offset": 12,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "deg/h",
+          "format": "%.1lf"
+        },
+        {
+          "name": "bgy",
+          "offset": 14,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "deg/h",
+          "format": "%.1lf"
+        },
+        {
+          "name": "sd",
+          "offset": 16,
+          "type": "f32",
+          "count": 4,
+          "format": "%lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-INS-HDG{i}",
+      "classId": "0x4C",
+      "packetId": "0xb0",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "std",
+          "offset": 12,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "noise",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "meas",
+          "offset": 20,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "ins",
+          "offset": 24,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.3lf"
+        },
+        {
+          "name": "r",
+          "offset": 28,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "oc",
+          "offset": 30,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "chisq",
+          "offset": 32,
+          "type": "f32",
+          "format": "%.2lf"
+        }
+      ]
+    },
+    {
+      "name": "W2R-INS-BODY",
+      "classId": "0x4c",
+      "packetId": "0xc2",
+      "fields": [
+        {
+          "name": "global",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vel_b",
+          "offset": 8,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "acc_b",
+          "offset": 20,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "ar_bx",
+          "offset": 32,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "ar_by",
+          "offset": 36,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "ar_bz",
+          "offset": 40,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.3lf"
+        },
+        {
+          "name": "week",
+          "offset": 44,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        }
+      ]
+    }
+  ]
+}

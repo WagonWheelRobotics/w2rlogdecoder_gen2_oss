@@ -1,0 +1,189 @@
+// Auto-converted by xlsx_to_json.py
+{
+  "schemaVersion": 1,
+  "protocol": "RTCM3",
+  "rawOffset": 0,
+  "endian": "little",
+  "packets": [
+    {
+      "name": "RTCM3-RTCM-1124",
+      "classId": "0",
+      "packetId": "1124",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 6,
+          "type": "u32",
+          "format": "%d",
+          "expr": "rtcm30(time)"
+        },
+        {
+          "name": "MSM",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d",
+          "expr": "(MSM>>1)&1"
+        }
+      ]
+    },
+    {
+      "name": "RTCM3-RTCM-1127",
+      "classId": "0",
+      "packetId": "1127",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 6,
+          "type": "u32",
+          "format": "%d",
+          "expr": "rtcm30(time)"
+        },
+        {
+          "name": "MSM",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d",
+          "expr": "(MSM>>1)&1"
+        }
+      ]
+    },
+    {
+      "name": "RTCM3-RTCM-1094",
+      "classId": "0",
+      "packetId": "1094",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 6,
+          "type": "u32",
+          "format": "%d",
+          "expr": "rtcm30(time)"
+        },
+        {
+          "name": "MSM",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d",
+          "expr": "(MSM>>1)&1"
+        }
+      ]
+    },
+    {
+      "name": "RTCM3-RTCM-1097",
+      "classId": "0",
+      "packetId": "1097",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 6,
+          "type": "u32",
+          "format": "%d",
+          "expr": "rtcm30(time)"
+        },
+        {
+          "name": "MSM",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d",
+          "expr": "(MSM>>1)&1"
+        }
+      ]
+    },
+    {
+      "name": "RTCM3-RTCM-1084",
+      "classId": "0",
+      "packetId": "1084",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 6,
+          "type": "u32",
+          "format": "%d",
+          "expr": "rtcm30(time)"
+        },
+        {
+          "name": "MSM",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d",
+          "expr": "(MSM>>1)&1"
+        }
+      ]
+    },
+    {
+      "name": "RTCM3-RTCM-1087",
+      "classId": "0",
+      "packetId": "1087",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 6,
+          "type": "u32",
+          "format": "%d",
+          "expr": "rtcm30(time)"
+        },
+        {
+          "name": "MSM",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d",
+          "expr": "(MSM>>1)&1"
+        },
+        {
+          "name": "dow",
+          "type": "u8",
+          "format": "%d",
+          "expr": "time>>27"
+        },
+        {
+          "name": "gloTime",
+          "type": "u32",
+          "format": "%d",
+          "expr": "time&0x07ffffff"
+        }
+      ]
+    },
+    {
+      "name": "RTCM3-RTCM-1074",
+      "classId": "0",
+      "packetId": "1074",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 6,
+          "type": "u32",
+          "format": "%d",
+          "expr": "rtcm30(time)"
+        },
+        {
+          "name": "MSM",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d",
+          "expr": "(MSM>>1)&1"
+        }
+      ]
+    },
+    {
+      "name": "RTCM3-RTCM-1077",
+      "classId": "0",
+      "packetId": "1077",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 6,
+          "type": "u32",
+          "format": "%d",
+          "expr": "rtcm30(time)"
+        },
+        {
+          "name": "MSM",
+          "offset": 9,
+          "type": "u8",
+          "format": "%d",
+          "expr": "(MSM>>1)&1"
+        }
+      ]
+    }
+  ]
+}

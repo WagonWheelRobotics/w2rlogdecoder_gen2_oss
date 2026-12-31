@@ -1,0 +1,2259 @@
+// Auto-converted by xlsx_to_json.py
+{
+  "schemaVersion": 1,
+  "protocol": "UBX",
+  "rawOffset": 6,
+  "endian": "little",
+  "packets": [
+    {
+      "name": "UBX-INS8-UPS",
+      "classId": "0x31",
+      "packetId": "0x90",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "unit": "sec",
+          "item": "UNIX",
+          "format": "%d"
+        },
+        {
+          "name": "temp",
+          "offset": 4,
+          "type": "i16",
+          "unit": "degC",
+          "format": "%d"
+        },
+        {
+          "name": "batCurr",
+          "offset": 6,
+          "type": "i16",
+          "scale": 0.001,
+          "unit": "mA",
+          "dispUnit": "A",
+          "format": "%.3f"
+        },
+        {
+          "name": "suppCurr",
+          "offset": 8,
+          "type": "u16",
+          "scale": 0.001,
+          "unit": "mA",
+          "dispUnit": "A",
+          "format": "%.3f"
+        },
+        {
+          "name": "upsmcu",
+          "offset": 10,
+          "type": "u16",
+          "scale": 0.001,
+          "unit": "mV",
+          "dispUnit": "V",
+          "format": "%.3f"
+        },
+        {
+          "name": "pogopin",
+          "offset": 12,
+          "type": "u16",
+          "scale": 0.001,
+          "unit": "mV",
+          "dispUnit": "V",
+          "format": "%.3f"
+        },
+        {
+          "name": "batpin",
+          "offset": 14,
+          "type": "u16",
+          "scale": 0.001,
+          "unit": "mV",
+          "dispUnit": "V",
+          "format": "%.3f"
+        },
+        {
+          "name": "usbc",
+          "offset": 16,
+          "type": "u16",
+          "scale": 0.001,
+          "unit": "mV",
+          "dispUnit": "V",
+          "format": "%.3f"
+        },
+        {
+          "name": "microusb",
+          "offset": 18,
+          "type": "u16",
+          "scale": 0.001,
+          "unit": "mV",
+          "dispUnit": "V",
+          "format": "%.3f"
+        },
+        {
+          "name": "rpiTemp",
+          "offset": 20,
+          "type": "i8",
+          "unit": "degC",
+          "format": "%d"
+        },
+        {
+          "name": "cpuUsage",
+          "offset": 21,
+          "type": "i8",
+          "unit": "%%",
+          "format": "%d"
+        },
+        {
+          "name": "memUsage",
+          "offset": 22,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "%%",
+          "format": "%.2f"
+        }
+      ]
+    },
+    {
+      "name": "UBX-INS8-MON",
+      "classId": "0x31",
+      "packetId": "0x7e",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "power",
+          "offset": 4,
+          "type": "u16",
+          "a": 0.001,
+          "unit": "V",
+          "format": "%.3lf"
+        },
+        {
+          "name": "cpuUsage",
+          "offset": 6,
+          "type": "u8",
+          "unit": "%%",
+          "format": "%d"
+        },
+        {
+          "name": "cpuTemp",
+          "offset": 7,
+          "type": "i8",
+          "unit": "degC",
+          "format": "%d"
+        },
+        {
+          "name": "imuFlag",
+          "offset": 8,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "comFlag",
+          "offset": 9,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "logFlag",
+          "offset": 10,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "resv",
+          "offset": 11,
+          "type": "u8",
+          "count": 3,
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-INS8-KVH",
+      "classId": "0x31",
+      "packetId": "0x0b",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "status",
+          "offset": 28,
+          "type": "u8",
+          "format": "%02x"
+        },
+        {
+          "name": "seq",
+          "offset": 29,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "wx",
+          "type": "f32",
+          "scale": 0.017453292519943295,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.10lf",
+          "expr": "spf::swap((float*)&raw[6+4])"
+        },
+        {
+          "name": "wy",
+          "type": "f32",
+          "scale": 0.017453292519943295,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.10lf",
+          "expr": "spf::swap((float*)&raw[6+8])"
+        },
+        {
+          "name": "wz",
+          "type": "f32",
+          "scale": 0.017453292519943295,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.10lf",
+          "expr": "spf::swap((float*)&raw[6+12])"
+        },
+        {
+          "name": "ax",
+          "type": "f32",
+          "unit": "g",
+          "item": "ACCX_G",
+          "format": "%.10lf",
+          "expr": "spf::swap((float*)&raw[6+16])"
+        },
+        {
+          "name": "ay",
+          "type": "f32",
+          "unit": "g",
+          "item": "ACCY_G",
+          "format": "%.10lf",
+          "expr": "spf::swap((float*)&raw[6+20])"
+        },
+        {
+          "name": "az",
+          "type": "f32",
+          "unit": "g",
+          "item": "ACCZ_G",
+          "format": "%.10lf",
+          "expr": "spf::swap((float*)&raw[6+24])"
+        },
+        {
+          "name": "temp",
+          "type": "i16",
+          "unit": "degC",
+          "format": "%d",
+          "expr": "spf::swap((int16_t*)&raw[6+30])"
+        }
+      ]
+    },
+    {
+      "name": "UBX-INS8-SYNC",
+      "classId": "0x31",
+      "packetId": "0x7a",
+      "fields": [
+        {
+          "name": "resv",
+          "offset": 0,
+          "type": "u16",
+          "hidden": true
+        },
+        {
+          "name": "time",
+          "offset": 2,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "tow",
+          "offset": 6,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "item": "GPSTOW",
+          "format": "%.4lf"
+        },
+        {
+          "name": "week",
+          "offset": 10,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-SHT31",
+      "classId": "0x53",
+      "packetId": "0x50",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "temp",
+          "offset": 4,
+          "type": "i8",
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%d"
+        },
+        {
+          "name": "humidity",
+          "offset": 5,
+          "type": "i8",
+          "unit": "RH",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-MS5611",
+      "classId": "0x53",
+      "packetId": "0x5F",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "pres",
+          "offset": 4,
+          "type": "i32",
+          "a": 0.01,
+          "unit": "mbar",
+          "format": "%.2lf"
+        },
+        {
+          "name": "temp",
+          "offset": 8,
+          "type": "i16",
+          "a": 0.01,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.2lf"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-F9P",
+      "classId": "0x53",
+      "packetId": "0x5e",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "codeVer",
+          "offset": 4,
+          "type": "u16",
+          "format": "%04x"
+        },
+        {
+          "name": "boardRev",
+          "offset": 6,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "mode",
+          "offset": 7,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cpuUid",
+          "offset": 8,
+          "type": "u32",
+          "count": 3,
+          "format": "%04x"
+        },
+        {
+          "name": "f9p1uid",
+          "offset": 20,
+          "type": "u8",
+          "count": 5,
+          "format": "%02x"
+        },
+        {
+          "name": "f9p1type",
+          "offset": 25,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "f9p1ver",
+          "offset": 26,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "f9p2uid",
+          "offset": 28,
+          "type": "u8",
+          "count": 5,
+          "format": "%02x"
+        },
+        {
+          "name": "f9p2type",
+          "offset": 33,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "f9p2ver",
+          "offset": 34,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "imuModel",
+          "offset": 36,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "imuRange",
+          "offset": 38,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "imuSerial",
+          "offset": 39,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "imuDiag",
+          "offset": 41,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "bl_ver",
+          "offset": 43,
+          "type": "u16",
+          "format": "%04x"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-F9P_SER",
+      "classId": "0x53",
+      "packetId": "0x5d",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "codeVer",
+          "offset": 4,
+          "type": "u16",
+          "format": "%04x"
+        },
+        {
+          "name": "boardRev",
+          "offset": 6,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "mode",
+          "offset": 7,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "baud",
+          "offset": 8,
+          "type": "u32",
+          "count": 3,
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-ADIS_SYNC",
+      "classId": "0x53",
+      "packetId": "0x63",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "iTOW",
+          "offset": 4,
+          "type": "u32",
+          "scale": 0.001,
+          "unit": "ms",
+          "dispUnit": "sec",
+          "item": "GPSTOW",
+          "format": "%.3lf"
+        },
+        {
+          "name": "week",
+          "offset": 8,
+          "type": "u16",
+          "item": "GPSWEEK",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-ADIS_16488_IMU",
+      "classId": "0x53",
+      "packetId": "0x90",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 4,
+          "type": "i32",
+          "a": 3.052e-07,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wy",
+          "offset": 8,
+          "type": "i32",
+          "a": 3.052e-07,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wz",
+          "offset": 12,
+          "type": "i32",
+          "a": 3.052e-07,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "ax",
+          "offset": 16,
+          "type": "i32",
+          "a": 1.221e-08,
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 20,
+          "type": "i32",
+          "a": 1.221e-08,
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 24,
+          "type": "i32",
+          "a": 1.221e-08,
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dax",
+          "offset": 28,
+          "type": "i32",
+          "a": 1.220703125e-05,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "day",
+          "offset": 32,
+          "type": "i32",
+          "a": 1.220703125e-05,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "daz",
+          "offset": 36,
+          "type": "i32",
+          "a": 1.220703125e-05,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "dvx",
+          "offset": 40,
+          "type": "i32",
+          "a": 9.313225746154785e-08,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvy",
+          "offset": 44,
+          "type": "i32",
+          "a": 9.313225746154785e-08,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvz",
+          "offset": 48,
+          "type": "i32",
+          "a": 9.313225746154785e-08,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "temp",
+          "offset": 52,
+          "type": "i16",
+          "a": 0.00565,
+          "b": 25.0,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "diag",
+          "offset": 54,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cnt",
+          "offset": 55,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-ADIS_16488_MAG",
+      "classId": "0x53",
+      "packetId": "0x91",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "mx",
+          "offset": 4,
+          "type": "i16",
+          "item": "MAGX",
+          "format": "%d"
+        },
+        {
+          "name": "my",
+          "offset": 6,
+          "type": "i16",
+          "item": "MAGY",
+          "format": "%d"
+        },
+        {
+          "name": "mz",
+          "offset": 8,
+          "type": "i16",
+          "item": "MAGZ",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-ADIS_16467_1_IMU",
+      "classId": "0x53",
+      "packetId": "0x60",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 4,
+          "type": "i32",
+          "a": 9.5367431640625e-08,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wy",
+          "offset": 8,
+          "type": "i32",
+          "a": 9.5367431640625e-08,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wz",
+          "offset": 12,
+          "type": "i32",
+          "a": 9.5367431640625e-08,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "ax",
+          "offset": 16,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 20,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 24,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dax",
+          "offset": 28,
+          "type": "i32",
+          "a": 1.6763806343078613e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "day",
+          "offset": 32,
+          "type": "i32",
+          "a": 1.6763806343078613e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "daz",
+          "offset": 36,
+          "type": "i32",
+          "a": 1.6763806343078613e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "dvx",
+          "offset": 40,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvy",
+          "offset": 44,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvz",
+          "offset": 48,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "temp",
+          "offset": 52,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "diag",
+          "offset": 54,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cnt",
+          "offset": 55,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-ADIS_16467_2_IMU",
+      "classId": "0x53",
+      "packetId": "0x61",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 4,
+          "type": "i32",
+          "a": 3.814697265625e-07,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wy",
+          "offset": 8,
+          "type": "i32",
+          "a": 3.814697265625e-07,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wz",
+          "offset": 12,
+          "type": "i32",
+          "a": 3.814697265625e-07,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "ax",
+          "offset": 16,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 20,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 24,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dax",
+          "offset": 28,
+          "type": "i32",
+          "a": 3.3527612686157227e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "day",
+          "offset": 32,
+          "type": "i32",
+          "a": 3.3527612686157227e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "daz",
+          "offset": 36,
+          "type": "i32",
+          "a": 3.3527612686157227e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "dvx",
+          "offset": 40,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvy",
+          "offset": 44,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvz",
+          "offset": 48,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "temp",
+          "offset": 52,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "diag",
+          "offset": 54,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cnt",
+          "offset": 55,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-ADIS_16467_3_IMU",
+      "classId": "0x53",
+      "packetId": "0x62",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 4,
+          "type": "i32",
+          "a": 1.52587890625e-06,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wy",
+          "offset": 8,
+          "type": "i32",
+          "a": 1.52587890625e-06,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wz",
+          "offset": 12,
+          "type": "i32",
+          "a": 1.52587890625e-06,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "ax",
+          "offset": 16,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 20,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 24,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dax",
+          "offset": 28,
+          "type": "i32",
+          "a": 1.0058283805847168e-06,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "day",
+          "offset": 32,
+          "type": "i32",
+          "a": 1.0058283805847168e-06,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "daz",
+          "offset": 36,
+          "type": "i32",
+          "a": 1.0058283805847168e-06,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "dvx",
+          "offset": 40,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvy",
+          "offset": 44,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvz",
+          "offset": 48,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "temp",
+          "offset": 52,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "diag",
+          "offset": 54,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cnt",
+          "offset": 55,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-DIRECT_16467_2_IMU",
+      "classId": "0x53",
+      "packetId": "0x65",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 4,
+          "type": "i32",
+          "a": 3.814697265625e-07,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wy",
+          "offset": 8,
+          "type": "i32",
+          "a": 3.814697265625e-07,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wz",
+          "offset": 12,
+          "type": "i32",
+          "a": 3.814697265625e-07,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "ax",
+          "offset": 16,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 20,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 24,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dax",
+          "offset": 28,
+          "type": "i32",
+          "a": 3.3527612686157227e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "day",
+          "offset": 32,
+          "type": "i32",
+          "a": 3.3527612686157227e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "daz",
+          "offset": 36,
+          "type": "i32",
+          "a": 3.3527612686157227e-07,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "dvx",
+          "offset": 40,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvy",
+          "offset": 44,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvz",
+          "offset": 48,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "temp",
+          "offset": 52,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "diag",
+          "offset": 54,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cnt",
+          "offset": 55,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-ADI-DIRECT_16467_3_IMU",
+      "classId": "0x53",
+      "packetId": "0x66",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.0001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.4lf"
+        },
+        {
+          "name": "wx",
+          "offset": 4,
+          "type": "i32",
+          "a": 1.52587890625e-06,
+          "unit": "deg/s",
+          "item": "GYROX_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wy",
+          "offset": 8,
+          "type": "i32",
+          "a": 1.52587890625e-06,
+          "unit": "deg/s",
+          "item": "GYROY_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "wz",
+          "offset": 12,
+          "type": "i32",
+          "a": 1.52587890625e-06,
+          "unit": "deg/s",
+          "item": "GYROZ_D",
+          "format": "%.7lf"
+        },
+        {
+          "name": "ax",
+          "offset": 16,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCX_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "ay",
+          "offset": 20,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCY_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "az",
+          "offset": 24,
+          "type": "i32",
+          "a": 1.9073486328125e-08,
+          "unit": "G",
+          "item": "ACCZ_G",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dax",
+          "offset": 28,
+          "type": "i32",
+          "a": 1.0058283805847168e-06,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "day",
+          "offset": 32,
+          "type": "i32",
+          "a": 1.0058283805847168e-06,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "daz",
+          "offset": 36,
+          "type": "i32",
+          "a": 1.0058283805847168e-06,
+          "unit": "deg",
+          "format": "%.7lf"
+        },
+        {
+          "name": "dvx",
+          "offset": 40,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvy",
+          "offset": 44,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "dvz",
+          "offset": 48,
+          "type": "i32",
+          "a": 1.862645149230957e-07,
+          "unit": "m/s",
+          "format": "%.8lf"
+        },
+        {
+          "name": "temp",
+          "offset": 52,
+          "type": "i16",
+          "a": 0.1,
+          "unit": "degC",
+          "item": "TEMP",
+          "format": "%.4lf"
+        },
+        {
+          "name": "diag",
+          "offset": 54,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "cnt",
+          "offset": 55,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-TLG-RAWIMU",
+      "classId": "0x4d",
+      "packetId": "0x01",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.3lf"
+        },
+        {
+          "name": "temp",
+          "offset": 4,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wx",
+          "offset": 6,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wy",
+          "offset": 8,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "wz",
+          "offset": 10,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ax",
+          "offset": 12,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "ay",
+          "offset": 14,
+          "type": "i16",
+          "format": "%d"
+        },
+        {
+          "name": "az",
+          "offset": 16,
+          "type": "i16",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-TLG-RAWBMP",
+      "classId": "0x4d",
+      "packetId": "0x02",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.3lf"
+        },
+        {
+          "name": "raw",
+          "offset": 4,
+          "type": "u8",
+          "count": 5,
+          "format": "%d"
+        },
+        {
+          "name": "temp",
+          "type": "i32",
+          "format": "%d",
+          "expr": "tlg_bmpraw_temp(raw_0, raw_1)"
+        },
+        {
+          "name": "pres",
+          "type": "u32",
+          "format": "%d",
+          "expr": "tlg_bmpraw_pres(raw_2, raw_3, raw_4)"
+        }
+      ]
+    },
+    {
+      "name": "UBX-TLG-RAWADC",
+      "classId": "0x4d",
+      "packetId": "0x03",
+      "fields": [
+        {
+          "name": "time",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.3lf"
+        },
+        {
+          "name": "aux",
+          "offset": 4,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "pwrMon",
+          "offset": 6,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "cpuTemp",
+          "offset": 8,
+          "type": "u16",
+          "format": "%d"
+        },
+        {
+          "name": "cpuVbat",
+          "offset": 10,
+          "type": "u16",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-TLG-RAWSYNC",
+      "classId": "0x4d",
+      "packetId": "0x04",
+      "fields": [
+        {
+          "name": "pulseTime",
+          "offset": 0,
+          "type": "u32",
+          "a": 0.001,
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.3lf"
+        },
+        {
+          "name": "frameCnt",
+          "offset": 4,
+          "type": "u8",
+          "format": "%d"
+        },
+        {
+          "name": "errorCnt",
+          "offset": 5,
+          "type": "u8",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-INS-AHRS",
+      "classId": "0x54",
+      "packetId": "0x10",
+      "fields": [
+        {
+          "name": "local",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll",
+          "offset": 8,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "ROLL",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 12,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "PITCH",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "YAW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgx",
+          "offset": 20,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgy",
+          "offset": 24,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgz",
+          "offset": 28,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdRoll",
+          "offset": 32,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdPitch",
+          "offset": 36,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdYaw",
+          "offset": 40,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdBgx",
+          "offset": 44,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdBgy",
+          "offset": 48,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "stdBgz",
+          "offset": 52,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "a_score",
+          "offset": 56,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "r_score",
+          "offset": 60,
+          "type": "f32",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 64,
+          "type": "u32",
+          "format": "%d"
+        }
+      ]
+    },
+    {
+      "name": "UBX-INS-AHRSYAW",
+      "classId": "0x54",
+      "packetId": "0x11",
+      "fields": [
+        {
+          "name": "local",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "rel_hx",
+          "offset": 8,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "rel_y",
+          "offset": 12,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 16,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "heading0",
+          "offset": 20,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "UBX-INS-INS",
+      "classId": "0x54",
+      "packetId": "0x20",
+      "fields": [
+        {
+          "name": "local",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "latitude",
+          "offset": 8,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LATITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "longitude",
+          "offset": 16,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "LONGITUDE",
+          "format": "%.10lf"
+        },
+        {
+          "name": "altitude",
+          "offset": 24,
+          "type": "f64",
+          "unit": "m",
+          "item": "HAE",
+          "format": "%.4lf"
+        },
+        {
+          "name": "ve",
+          "offset": 32,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VE",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vn",
+          "offset": 40,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VN",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vu",
+          "offset": 48,
+          "type": "f64",
+          "unit": "m/s",
+          "item": "VU",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll",
+          "offset": 56,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "ROLL",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch",
+          "offset": 64,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "PITCH",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw",
+          "offset": 72,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "item": "YAW",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgx",
+          "offset": 80,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgy",
+          "offset": 88,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgz",
+          "offset": 96,
+          "type": "f64",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bax",
+          "offset": 104,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bay",
+          "offset": 112,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "baz",
+          "offset": 120,
+          "type": "f64",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "n_sd",
+          "offset": 128,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "e_sd",
+          "offset": 132,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "u_sd",
+          "offset": 136,
+          "type": "f32",
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ve_sd",
+          "offset": 140,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vn_sd",
+          "offset": 144,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "vu_sd",
+          "offset": 148,
+          "type": "f32",
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "roll_sd",
+          "offset": 152,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "pitch_sd",
+          "offset": 156,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "yaw_sd",
+          "offset": 160,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgx_sd",
+          "offset": 164,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgy_sd",
+          "offset": 168,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bgz_sd",
+          "offset": 172,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bax_sd",
+          "offset": 176,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "bay_sd",
+          "offset": 180,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "baz_sd",
+          "offset": 184,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ratex",
+          "offset": 188,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "BRX_D",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ratey",
+          "offset": 192,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "BRY_D",
+          "format": "%.6lf"
+        },
+        {
+          "name": "ratez",
+          "offset": 196,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad/s",
+          "dispUnit": "deg/s",
+          "item": "BRZ_D",
+          "format": "%.6lf"
+        },
+        {
+          "name": "acelx",
+          "offset": 200,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "acely",
+          "offset": 204,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "acelz",
+          "offset": 208,
+          "type": "f32",
+          "unit": "m/s/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "tilt",
+          "offset": 212,
+          "type": "f32",
+          "scale": 57.2957795130823,
+          "unit": "rad",
+          "dispUnit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "tilt_cov",
+          "offset": 216,
+          "type": "f32",
+          "scale": 3282.8063500117414,
+          "unit": "rad^2",
+          "dispUnit": "deg^2",
+          "format": "%.6lf"
+        }
+      ]
+    },
+    {
+      "name": "UBX-INS-INS-POS{i}",
+      "classId": "0x54",
+      "packetId": "0x21",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "local",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "std",
+          "offset": 20,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 32,
+          "type": "f32",
+          "count": 3,
+          "unit": "m",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 44,
+          "type": "u32",
+          "format": "%lu"
+        }
+      ]
+    },
+    {
+      "name": "UBX-INS-INS-VEL{i}",
+      "classId": "0x54",
+      "packetId": "0x25",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "local",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "std",
+          "offset": 20,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 32,
+          "type": "f32",
+          "count": 3,
+          "unit": "m/s",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 44,
+          "type": "u32",
+          "format": "%lu"
+        }
+      ]
+    },
+    {
+      "name": "UBX-INS-INS-HDG{i}",
+      "classId": "0x54",
+      "packetId": "0x29",
+      "repeat": {
+        "var": "i",
+        "count": 4,
+        "idStep": 1
+      },
+      "fields": [
+        {
+          "name": "local",
+          "offset": 0,
+          "type": "f64",
+          "unit": "sec",
+          "item": "LOCAL1",
+          "format": "%.6lf"
+        },
+        {
+          "name": "inov",
+          "offset": 8,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "std",
+          "offset": 12,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "noise",
+          "offset": 16,
+          "type": "f32",
+          "unit": "deg",
+          "format": "%.6lf"
+        },
+        {
+          "name": "flags",
+          "offset": 20,
+          "type": "u32",
+          "format": "%lu"
+        }
+      ]
+    }
+  ]
+}

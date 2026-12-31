@@ -1,0 +1,6 @@
+obj/
+obj_mingw/
+dist/
+*.bin
+*.exe
+logdecoder2

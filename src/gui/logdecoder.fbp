@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<wxFormBuilder_Project>
+  <FileVersion major="1" minor="18"/>
+  <object class="Project" expanded="true">
+    <property name="code_generation">C++</property>
+    <property name="cpp_class_decoration">; </property>
+    <property name="cpp_disconnect_events">0</property>
+    <property name="cpp_event_generation">connect</property>
+    <property name="cpp_help_provider">none</property>
+    <property name="cpp_namespace"></property>
+    <property name="cpp_precompiled_header"></property>
+    <property name="cpp_use_array_enum">0</property>
+    <property name="cpp_use_enum">1</property>
+    <property name="embedded_files_path">res</property>
+    <property name="encoding">UTF-8</property>
+    <property name="file">logdecoderGuiBase</property>
+    <property name="first_id">6000</property>
+    <property name="internationalize">0</property>
+    <property name="name">logdecoderGui</property>
+    <property name="path">generated</property>
+    <property name="relative_path">1</property>
+    <property name="use_microsoft_bom">0</property>
+    <property name="use_native_eol">0</property>
+    <object class="Frame" expanded="true">
+      <property name="aui_managed">0</property>
+      <property name="center">wxBOTH</property>
+      <property name="event_handler">impl_virtual</property>
+      <property name="id">wxID_ANY</property>
+      <property name="name">mainFrameBase</property>
+      <property name="size">1280,800</property>
+      <property name="style">wxDEFAULT_FRAME_STYLE|wxTAB_TRAVERSAL</property>
+      <property name="title">w2rLogDecoder Gen2</property>
+      <object class="wxMenuBar" expanded="true">
+        <property name="name">m_menuBar</property>
+        <object class="wxMenu" expanded="true">
+          <property name="label">&amp;File</property>
+          <property name="name">m_menuFile</property>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Add Log Files...\tCtrl+O</property>
+            <property name="name">m_menuItemAddLog</property>
+            <event name="OnMenuSelection">onMenuAddLog</event>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Open Project...</property>
+            <property name="name">m_menuItemOpenProject</property>
+            <event name="OnMenuSelection">onMenuOpenProject</event>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Save Project...\tCtrl+S</property>
+            <property name="name">m_menuItemSaveProject</property>
+            <event name="OnMenuSelection">onMenuSaveProject</event>
+          </object>
+          <object class="separator" expanded="true">
+            <property name="name">m_separator1</property>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Reload Packet Definitions</property>
+            <property name="name">m_menuItemReloadDefs</property>
+            <event name="OnMenuSelection">onMenuReloadDefs</event>
+          </object>
+          <object class="separator" expanded="true">
+            <property name="name">m_separator2</property>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">E&amp;xit\tAlt+F4</property>
+            <property name="name">m_menuItemExit</property>
+            <event name="OnMenuSelection">onMenuExit</event>
+          </object>
+        </object>
+        <object class="wxMenu" expanded="true">
+          <property name="label">&amp;View</property>
+          <property name="name">m_menuView</property>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Time Sync Settings...</property>
+            <property name="name">m_menuItemTimeSyncSettings</property>
+            <event name="OnMenuSelection">onMenuTimeSyncSettings</event>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="checked">0</property>
+            <property name="kind">wxITEM_CHECK</property>
+            <property name="label">Auto Time Sync (All Plots)</property>
+            <property name="name">m_menuItemAutoTimeSync</property>
+            <event name="OnMenuSelection">onMenuAutoTimeSync</event>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Open Map View</property>
+            <property name="name">m_menuItemOpenMap</property>
+            <event name="OnMenuSelection">onMenuOpenMap</event>
+          </object>
+          <object class="separator" expanded="true">
+            <property name="name">m_separatorView1</property>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Split Active View Right</property>
+            <property name="name">m_menuItemTileRight</property>
+            <event name="OnMenuSelection">onMenuTileRight</event>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Split Active View Bottom</property>
+            <property name="name">m_menuItemTileBottom</property>
+            <event name="OnMenuSelection">onMenuTileBottom</event>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Detach Active View to External Window</property>
+            <property name="name">m_menuItemDetachTab</property>
+            <event name="OnMenuSelection">onMenuDetachTab</event>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Dock All External Windows</property>
+            <property name="name">m_menuItemDockAll</property>
+            <event name="OnMenuSelection">onMenuDockAll</event>
+          </object>
+        </object>
+        <object class="wxMenu" expanded="true">
+          <property name="label">&amp;Tools</property>
+          <property name="name">m_menuTools</property>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Post-Processing Plugins...</property>
+            <property name="name">m_menuItemPostProcess</property>
+            <event name="OnMenuSelection">onMenuPostProcess</event>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Load Time Mask...</property>
+            <property name="name">m_menuItemLoadTimeMask</property>
+            <event name="OnMenuSelection">onMenuLoadTimeMask</event>
+          </object>
+          <object class="wxMenuItem" expanded="true">
+            <property name="label">Clear Time Mask</property>
+            <property name="name">m_menuItemClearTimeMask</property>
+            <event name="OnMenuSelection">onMenuClearTimeMask</event>
+          </object>
+        </object>
+        <object class="wxMenu" expanded="true">
+          <property name="label">&amp;Help</property>
+          <property name="name">m_menuHelp</property>
+          <object class="wxMenuItem" expanded="true">
+            <property name="id">wxID_ABOUT</property>
+            <property name="label">&amp;About...</property>
+            <property name="name">m_menuItemAbout</property>
+            <event name="OnMenuSelection">onMenuAbout</event>
+          </object>
+        </object>
+      </object>
+      <object class="wxStatusBar" expanded="true">
+        <property name="fields">3</property>
+        <property name="name">m_statusBar</property>
+        <property name="style">wxSTB_SIZEGRIP</property>
+      </object>
+    </object>
+    <object class="Dialog" expanded="true">
+      <property name="center">wxBOTH</property>
+      <property name="event_handler">impl_virtual</property>
+      <property name="id">wxID_ANY</property>
+      <property name="name">addLogDialogBase</property>
+      <property name="size">600,420</property>
+      <property name="style">wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER</property>
+      <property name="title">Add Log Files</property>
+      <object class="wxBoxSizer" expanded="true">
+        <property name="name">bSizerRoot</property>
+        <property name="orient">wxVERTICAL</property>
+        <object class="sizeritem" expanded="true">
+          <property name="border">5</property>
+          <property name="flag">wxEXPAND|wxALL</property>
+          <property name="proportion">1</property>
+          <object class="wxListBox" expanded="true">
+            <property name="name">m_listFiles</property>
+          </object>
+        </object>
+      </object>
+    </object>
+  </object>
+</wxFormBuilder_Project>
